@@ -1,0 +1,40 @@
+{
+  "model": "models/Llama-3.2-3B",
+  "seed": [
+    17
+  ],
+  "ratios": [
+    4,
+    8
+  ],
+  "width": 256,
+  "steps": 200,
+  "accum": 4,
+  "train": 1000,
+  "dev": 40,
+  "test": 80,
+  "cal": 100,
+  "full_train": 1000,
+  "route_train": 100,
+  "epochs": 8,
+  "epsilon": 0.1,
+  "warm": 2,
+  "reps": 5,
+  "bootstrap": 2000,
+  "span": 128,
+  "gate": false,
+  "qa_count": 64,
+  "ood_count": 15,
+  "oracle_count": 3,
+  "flex_train": 1000,
+  "flex_dev": 64,
+  "contexts": [
+    4096,
+    8192
+  ],
+  "outputs": [
+    128
+  ],
+  "factorial": false,
+  "reuse_count": 4
+}

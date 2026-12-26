@@ -1,0 +1,791 @@
+domain,method,ratio,kind,position,correct,count,p95
+P1,Full,1,swap,1,0.0,3,0.0
+P1,Full,1,irrelevant-swap,3,100.0,3,0.0
+P1,Full,1,negation,5,20.0,5,0.0
+P1,Full,1,irrelevant-negation,7,0.0,5,0.0
+P1,Full,1,time,7,0.0,3,0.0
+P1,Full,1,irrelevant-time,1,0.0,3,0.0
+P1,Full,1,hop,6,0.0,2,0.0
+P1,Full,1,irrelevant-hop,0,0.0,2,0.0
+P1,Full,1,noise,1,25.0,4,0.0
+P1,Full,1,irrelevant-noise,3,0.0,4,0.0
+P1,Full,1,time,5,0.0,2,0.0
+P1,Full,1,irrelevant-time,7,100.0,2,0.0
+P1,Full,1,hop,5,0.0,3,0.0
+P1,Full,1,irrelevant-hop,7,0.0,3,0.0
+P1,Full,1,noise,2,25.0,4,0.0
+P1,Full,1,irrelevant-noise,4,50.0,4,0.0
+P1,Full,1,swap,0,0.0,4,0.0
+P1,Full,1,irrelevant-swap,2,75.0,4,0.0
+P1,Full,1,negation,3,0.0,1,0.0
+P1,Full,1,irrelevant-negation,5,0.0,1,0.0
+P1,Full,1,time,6,0.0,3,0.0
+P1,Full,1,irrelevant-time,0,0.0,3,0.0
+P1,Full,1,hop,3,0.0,1,0.0
+P1,Full,1,irrelevant-hop,5,0.0,1,0.0
+P1,Full,1,noise,7,0.0,2,0.0
+P1,Full,1,irrelevant-noise,1,0.0,2,0.0
+P1,Full,1,swap,3,0.0,5,0.0
+P1,Full,1,irrelevant-swap,5,40.0,5,0.0
+P1,Full,1,negation,2,0.0,3,0.0
+P1,Full,1,irrelevant-negation,4,66.66666666666666,3,0.0
+P1,Full,1,time,4,0.0,2,0.0
+P1,Full,1,irrelevant-time,6,50.0,2,0.0
+P1,Full,1,hop,2,0.0,3,0.0
+P1,Full,1,irrelevant-hop,4,66.66666666666666,3,0.0
+P1,Full,1,swap,6,0.0,3,0.0
+P1,Full,1,irrelevant-swap,0,33.33333333333333,3,0.0
+P1,Full,1,negation,0,0.0,2,0.0
+P1,Full,1,irrelevant-negation,2,50.0,2,0.0
+P1,Full,1,time,1,0.0,2,0.0
+P1,Full,1,irrelevant-time,3,50.0,2,0.0
+P1,Full,1,hop,4,0.0,2,0.0
+P1,Full,1,irrelevant-hop,6,0.0,2,0.0
+P1,Full,1,noise,5,0.0,1,0.0
+P1,Full,1,irrelevant-noise,7,100.0,1,0.0
+P1,Full,1,negation,6,0.0,1,0.0
+P1,Full,1,irrelevant-negation,0,0.0,1,0.0
+P1,Full,1,time,2,0.0,2,0.0
+P1,Full,1,irrelevant-time,4,50.0,2,0.0
+P1,Full,1,hop,1,0.0,2,0.0
+P1,Full,1,irrelevant-hop,3,0.0,2,0.0
+P1,Full,1,noise,0,0.0,1,0.0
+P1,Full,1,irrelevant-noise,2,0.0,1,0.0
+P1,Full,1,negation,4,0.0,2,0.0
+P1,Full,1,irrelevant-negation,6,0.0,2,0.0
+P1,Full,1,time,3,0.0,2,0.0
+P1,Full,1,irrelevant-time,5,50.0,2,0.0
+P1,Full,1,noise,4,50.0,2,0.0
+P1,Full,1,irrelevant-noise,6,0.0,2,0.0
+P1,Full,1,hop,0,0.0,1,0.0
+P1,Full,1,irrelevant-hop,2,0.0,1,0.0
+P1,Full,1,noise,6,50.0,2,0.0
+P1,Full,1,irrelevant-noise,0,0.0,2,0.0
+P1,Full,1,hop,7,0.0,2,0.0
+P1,Full,1,irrelevant-hop,1,50.0,2,0.0
+P1,Full,1,swap,2,0.0,1,0.0
+P1,Full,1,irrelevant-swap,4,0.0,1,0.0
+P1,Full,1,negation,7,0.0,2,0.0
+P1,Full,1,irrelevant-negation,1,50.0,2,0.0
+P1,Empty,1,swap,1,0.0,3,0.05105983126607787
+P1,Empty,1,irrelevant-swap,3,100.0,3,0.03651776984191497
+P1,Empty,1,negation,5,0.0,5,0.02449116933712776
+P1,Empty,1,irrelevant-negation,7,0.0,5,0.030375835429669193
+P1,Empty,1,time,7,0.0,3,0.06562030973270122
+P1,Empty,1,irrelevant-time,1,0.0,3,0.029790322102431672
+P1,Empty,1,hop,6,0.0,2,0.006700444588010765
+P1,Empty,1,irrelevant-hop,0,0.0,2,0.010719374572555274
+P1,Empty,1,noise,1,25.0,4,0.0526297896630911
+P1,Empty,1,irrelevant-noise,3,0.0,4,0.044085070803943624
+P1,Empty,1,time,5,0.0,2,0.06300385791575899
+P1,Empty,1,irrelevant-time,7,100.0,2,0.12305977618307479
+P1,Empty,1,hop,5,0.0,3,0.006024986649083461
+P1,Empty,1,irrelevant-hop,7,0.0,3,0.01271312541254464
+P1,Empty,1,noise,2,25.0,4,0.059468109461429254
+P1,Empty,1,irrelevant-noise,4,50.0,4,0.0361970221450717
+P1,Empty,1,swap,0,0.0,4,0.03366197210823572
+P1,Empty,1,irrelevant-swap,2,50.0,4,0.02127253058267508
+P1,Empty,1,negation,3,0.0,1,0.017466570238887612
+P1,Empty,1,irrelevant-negation,5,0.0,1,0.004048510134202664
+P1,Empty,1,time,6,0.0,3,0.09075198968180688
+P1,Empty,1,irrelevant-time,0,0.0,3,0.03402008641642312
+P1,Empty,1,hop,3,0.0,1,0.013289497551418589
+P1,Empty,1,irrelevant-hop,5,0.0,1,0.005119603811046907
+P1,Empty,1,noise,7,0.0,2,0.04398020505877745
+P1,Empty,1,irrelevant-noise,1,0.0,2,0.043318327596735276
+P1,Empty,1,swap,3,0.0,5,0.091448296662821
+P1,Empty,1,irrelevant-swap,5,40.0,5,0.018747420152266145
+P1,Empty,1,negation,2,0.0,3,0.02031798802568402
+P1,Empty,1,irrelevant-negation,4,66.66666666666666,3,0.03866854399019352
+P1,Empty,1,time,4,0.0,2,0.027546852962915255
+P1,Empty,1,irrelevant-time,6,50.0,2,0.01776493584920546
+P1,Empty,1,hop,2,0.0,3,0.005996950224677632
+P1,Empty,1,irrelevant-hop,4,66.66666666666666,3,0.03378537410819064
+P1,Empty,1,swap,6,0.0,3,0.10334330508210585
+P1,Empty,1,irrelevant-swap,0,0.0,3,0.04226127463889723
+P1,Empty,1,negation,0,0.0,2,0.00893456879877259
+P1,Empty,1,irrelevant-negation,2,50.0,2,0.01947938762769195
+P1,Empty,1,time,1,0.0,2,0.08233176082796864
+P1,Empty,1,irrelevant-time,3,50.0,2,0.019961432531209532
+P1,Empty,1,hop,4,0.0,2,0.012901189517449292
+P1,Empty,1,irrelevant-hop,6,0.0,2,0.02091422155807731
+P1,Empty,1,noise,5,0.0,1,0.028892943485476726
+P1,Empty,1,irrelevant-noise,7,100.0,1,0.03394121212049081
+P1,Empty,1,negation,6,0.0,1,0.012239850870227737
+P1,Empty,1,irrelevant-negation,0,0.0,1,0.0254105180423502
+P1,Empty,1,time,2,0.0,2,0.04035255414339478
+P1,Empty,1,irrelevant-time,4,50.0,2,0.0854054998029306
+P1,Empty,1,hop,1,0.0,2,0.006304269136720287
+P1,Empty,1,irrelevant-hop,3,0.0,2,0.019370012691735602
+P1,Empty,1,noise,0,0.0,1,0.04621244547527845
+P1,Empty,1,irrelevant-noise,2,0.0,1,0.008140233001759228
+P1,Empty,1,negation,4,0.0,2,0.04246115031492005
+P1,Empty,1,irrelevant-negation,6,0.0,2,0.008684249373677039
+P1,Empty,1,time,3,0.0,2,0.038503547580312776
+P1,Empty,1,irrelevant-time,5,50.0,2,0.042117618585472305
+P1,Empty,1,noise,4,50.0,2,0.06282384857867135
+P1,Empty,1,irrelevant-noise,6,0.0,2,0.04588706950331863
+P1,Empty,1,hop,0,0.0,1,0.005644990563116485
+P1,Empty,1,irrelevant-hop,2,0.0,1,0.002722245018821074
+P1,Empty,1,noise,6,50.0,2,0.020177811528302964
+P1,Empty,1,irrelevant-noise,0,0.0,2,0.05945411330221164
+P1,Empty,1,hop,7,0.0,2,0.018796952649790623
+P1,Empty,1,irrelevant-hop,1,50.0,2,0.04690276419730677
+P1,Empty,1,swap,2,0.0,1,0.04033366168886614
+P1,Empty,1,irrelevant-swap,4,0.0,1,0.03434665531011607
+P1,Empty,1,negation,7,0.0,2,0.018805627205786324
+P1,Empty,1,irrelevant-negation,1,50.0,2,0.04155790872818607
+P1,Wrong document,1,swap,1,0.0,3,0.042833824365923284
+P1,Wrong document,1,irrelevant-swap,3,100.0,3,0.01262600350324824
+P1,Wrong document,1,negation,5,0.0,5,0.04035971621283343
+P1,Wrong document,1,irrelevant-negation,7,0.0,5,0.004721231489593557
+P1,Wrong document,1,time,7,0.0,3,0.05201533718896646
+P1,Wrong document,1,irrelevant-time,1,0.0,3,0.009406285266255063
+P1,Wrong document,1,hop,6,0.0,2,0.004402837440131145
+P1,Wrong document,1,irrelevant-hop,0,0.0,2,0.004554890121812009
+P1,Wrong document,1,noise,1,25.0,4,0.10291678058858482
+P1,Wrong document,1,irrelevant-noise,3,0.0,4,0.07259037009713414
+P1,Wrong document,1,time,5,0.0,2,0.07010861076656867
+P1,Wrong document,1,irrelevant-time,7,100.0,2,0.008507717012889868
+P1,Wrong document,1,hop,5,0.0,3,0.0035167949188796613
+P1,Wrong document,1,irrelevant-hop,7,0.0,3,0.003769057712929154
+P1,Wrong document,1,noise,2,25.0,4,0.06039478722135458
+P1,Wrong document,1,irrelevant-noise,4,50.0,4,0.024107748044259598
+P1,Wrong document,1,swap,0,0.0,4,0.10079463971162406
+P1,Wrong document,1,irrelevant-swap,2,75.0,4,0.00480295638970882
+P1,Wrong document,1,negation,3,0.0,1,0.03027824175052103
+P1,Wrong document,1,irrelevant-negation,5,0.0,1,0.004306741603417627
+P1,Wrong document,1,time,6,0.0,3,0.2711312403332846
+P1,Wrong document,1,irrelevant-time,0,0.0,3,0.004847866346551456
+P1,Wrong document,1,hop,3,0.0,1,0.01348307822776715
+P1,Wrong document,1,irrelevant-hop,5,0.0,1,0.01398789142333446
+P1,Wrong document,1,noise,7,0.0,2,0.08947204227606592
+P1,Wrong document,1,irrelevant-noise,1,0.0,2,0.03293704531453577
+P1,Wrong document,1,swap,3,0.0,5,0.3060488737540721
+P1,Wrong document,1,irrelevant-swap,5,40.0,5,0.008724873060679468
+P1,Wrong document,1,negation,2,0.0,3,0.024095102216249102
+P1,Wrong document,1,irrelevant-negation,4,66.66666666666666,3,0.0044230405661804615
+P1,Wrong document,1,time,4,0.0,2,0.030268283774965966
+P1,Wrong document,1,irrelevant-time,6,50.0,2,0.002130513984772344
+P1,Wrong document,1,hop,2,0.0,3,0.012780426350851817
+P1,Wrong document,1,irrelevant-hop,4,66.66666666666666,3,0.011632561274967734
+P1,Wrong document,1,swap,6,0.0,3,0.3830211034397432
+P1,Wrong document,1,irrelevant-swap,0,33.33333333333333,3,0.009859822888676716
+P1,Wrong document,1,negation,0,0.0,2,0.02455803266345111
+P1,Wrong document,1,irrelevant-negation,2,50.0,2,0.004774355898784966
+P1,Wrong document,1,time,1,0.0,2,0.18077638338485524
+P1,Wrong document,1,irrelevant-time,3,50.0,2,0.0
+P1,Wrong document,1,hop,4,0.0,2,0.004578945698127789
+P1,Wrong document,1,irrelevant-hop,6,0.0,2,0.010629216694201415
+P1,Wrong document,1,noise,5,0.0,1,0.04866330451080033
+P1,Wrong document,1,irrelevant-noise,7,100.0,1,0.01405745875517764
+P1,Wrong document,1,negation,6,0.0,1,0.01703609030741668
+P1,Wrong document,1,irrelevant-negation,0,0.0,1,0.0017974429974287956
+P1,Wrong document,1,time,2,0.0,2,0.060258852731906794
+P1,Wrong document,1,irrelevant-time,4,50.0,2,0.00752739887415037
+P1,Wrong document,1,hop,1,0.0,2,0.003161961305321744
+P1,Wrong document,1,irrelevant-hop,3,0.0,2,0.004569164855309571
+P1,Wrong document,1,noise,0,0.0,1,0.03859235545912322
+P1,Wrong document,1,irrelevant-noise,2,0.0,1,0.003429036772793625
+P1,Wrong document,1,negation,4,0.0,2,0.09168226887282409
+P1,Wrong document,1,irrelevant-negation,6,0.0,2,0.003013108737631003
+P1,Wrong document,1,time,3,0.0,2,0.051766872449958215
+P1,Wrong document,1,irrelevant-time,5,50.0,2,0.0024024586361020435
+P1,Wrong document,1,noise,4,50.0,2,0.05605573476050778
+P1,Wrong document,1,irrelevant-noise,6,0.0,2,0.04366718581064918
+P1,Wrong document,1,hop,0,0.0,1,0.015264732475422137
+P1,Wrong document,1,irrelevant-hop,2,0.0,1,0.003382308274751167
+P1,Wrong document,1,noise,6,50.0,2,0.016711730081940185
+P1,Wrong document,1,irrelevant-noise,0,0.0,2,0.037014877258790914
+P1,Wrong document,1,hop,7,0.0,2,0.00458056403900659
+P1,Wrong document,1,irrelevant-hop,1,50.0,2,0.004279492574482006
+P1,Wrong document,1,swap,2,0.0,1,0.003967845464173888
+P1,Wrong document,1,irrelevant-swap,4,0.0,1,0.004082975745246762
+P1,Wrong document,1,negation,7,0.0,2,0.024154927367265547
+P1,Wrong document,1,irrelevant-negation,1,50.0,2,0.003981802697653612
+P1,Head+tail,4,swap,1,0.0,3,0.041155920879375536
+P1,Head+tail,4,irrelevant-swap,3,100.0,3,0.031025147640724046
+P1,Head+tail,4,negation,5,0.0,5,0.011815894586712518
+P1,Head+tail,4,irrelevant-negation,7,20.0,5,0.010872554974344868
+P1,Head+tail,4,time,7,0.0,3,0.05407676002347376
+P1,Head+tail,4,irrelevant-time,1,0.0,3,0.014248328186489778
+P1,Head+tail,4,hop,6,0.0,2,0.005037136104588604
+P1,Head+tail,4,irrelevant-hop,0,0.0,2,0.004169265423201022
+P1,Head+tail,4,noise,1,25.0,4,0.059058293403052686
+P1,Head+tail,4,irrelevant-noise,3,0.0,4,0.03121541640230077
+P1,Head+tail,4,time,5,0.0,2,0.01931214936229325
+P1,Head+tail,4,irrelevant-time,7,100.0,2,0.03888417437462403
+P1,Head+tail,4,hop,5,0.0,3,0.010508924250603877
+P1,Head+tail,4,irrelevant-hop,7,0.0,3,0.03964433364783834
+P1,Head+tail,4,noise,2,25.0,4,0.054234739940979916
+P1,Head+tail,4,irrelevant-noise,4,50.0,4,0.03540962965037747
+P1,Head+tail,4,swap,0,25.0,4,0.37247237028171204
+P1,Head+tail,4,irrelevant-swap,2,50.0,4,0.019366278961180476
+P1,Head+tail,4,negation,3,0.0,1,0.015805015331822492
+P1,Head+tail,4,irrelevant-negation,5,0.0,1,0.0035749117950455945
+P1,Head+tail,4,time,6,0.0,3,0.08612631516467636
+P1,Head+tail,4,irrelevant-time,0,0.0,3,0.0072272668785775636
+P1,Head+tail,4,hop,3,0.0,1,0.012615296888296594
+P1,Head+tail,4,irrelevant-hop,5,0.0,1,0.0054106051237747515
+P1,Head+tail,4,noise,7,0.0,2,0.05600689142155282
+P1,Head+tail,4,irrelevant-noise,1,0.0,2,0.026312276016753938
+P1,Head+tail,4,swap,3,0.0,5,0.08733334502430629
+P1,Head+tail,4,irrelevant-swap,5,40.0,5,0.016101726376223875
+P1,Head+tail,4,negation,2,0.0,3,0.018650981341436394
+P1,Head+tail,4,irrelevant-negation,4,66.66666666666666,3,0.0298039850671619
+P1,Head+tail,4,time,4,0.0,2,0.018950834571105447
+P1,Head+tail,4,irrelevant-time,6,50.0,2,0.03388204022918983
+P1,Head+tail,4,hop,2,0.0,3,0.011233340497571803
+P1,Head+tail,4,irrelevant-hop,4,66.66666666666666,3,0.038119605899914866
+P1,Head+tail,4,swap,6,0.0,3,0.1532327932785947
+P1,Head+tail,4,irrelevant-swap,0,0.0,3,0.021629588099503282
+P1,Head+tail,4,negation,0,0.0,2,0.011383555119579258
+P1,Head+tail,4,irrelevant-negation,2,50.0,2,0.01646032067424957
+P1,Head+tail,4,time,1,0.0,2,0.07235673958895628
+P1,Head+tail,4,irrelevant-time,3,50.0,2,0.01417578510571119
+P1,Head+tail,4,hop,4,0.0,2,0.022930276630063966
+P1,Head+tail,4,irrelevant-hop,6,0.0,2,0.011575408813484603
+P1,Head+tail,4,noise,5,0.0,1,0.01899098916850999
+P1,Head+tail,4,irrelevant-noise,7,100.0,1,0.007182041365165641
+P1,Head+tail,4,negation,6,0.0,1,0.015275311438566221
+P1,Head+tail,4,irrelevant-negation,0,0.0,1,0.00396189299112945
+P1,Head+tail,4,time,2,0.0,2,0.03529339597529002
+P1,Head+tail,4,irrelevant-time,4,50.0,2,0.012427796709652807
+P1,Head+tail,4,hop,1,0.0,2,0.012707292752106384
+P1,Head+tail,4,irrelevant-hop,3,0.0,2,0.01017935101233719
+P1,Head+tail,4,noise,0,0.0,1,0.025777573111284924
+P1,Head+tail,4,irrelevant-noise,2,0.0,1,0.007576339446508621
+P1,Head+tail,4,negation,4,0.0,2,0.035380964320298885
+P1,Head+tail,4,irrelevant-negation,6,0.0,2,0.010897821048077632
+P1,Head+tail,4,time,3,0.0,2,0.04842062389830012
+P1,Head+tail,4,irrelevant-time,5,50.0,2,0.024576638141809364
+P1,Head+tail,4,noise,4,50.0,2,0.04851556445049009
+P1,Head+tail,4,irrelevant-noise,6,0.0,2,0.03630802446120793
+P1,Head+tail,4,hop,0,0.0,1,0.004579419742626641
+P1,Head+tail,4,irrelevant-hop,2,0.0,1,0.002658290809989322
+P1,Head+tail,4,noise,6,50.0,2,0.01915531855698508
+P1,Head+tail,4,irrelevant-noise,0,0.0,2,0.03083891249819281
+P1,Head+tail,4,hop,7,0.0,2,0.020206198239600813
+P1,Head+tail,4,irrelevant-hop,1,50.0,2,0.04565579880131119
+P1,Head+tail,4,swap,2,0.0,1,0.02379376947228491
+P1,Head+tail,4,irrelevant-swap,4,0.0,1,0.03434665531011607
+P1,Head+tail,4,negation,7,0.0,2,0.012708829866784148
+P1,Head+tail,4,irrelevant-negation,1,50.0,2,0.03304816535386147
+P1,Head+tail,8,swap,1,0.0,3,0.034150571148763464
+P1,Head+tail,8,irrelevant-swap,3,100.0,3,0.03029599867346812
+P1,Head+tail,8,negation,5,0.0,5,0.015639188572560817
+P1,Head+tail,8,irrelevant-negation,7,20.0,5,0.015842907611943728
+P1,Head+tail,8,time,7,0.0,3,0.04756291064422441
+P1,Head+tail,8,irrelevant-time,1,0.0,3,0.019705456021417433
+P1,Head+tail,8,hop,6,0.0,2,0.006360501440178379
+P1,Head+tail,8,irrelevant-hop,0,0.0,2,0.011169995824133099
+P1,Head+tail,8,noise,1,25.0,4,0.06009448745118043
+P1,Head+tail,8,irrelevant-noise,3,0.0,4,0.0322373550898371
+P1,Head+tail,8,time,5,0.0,2,0.018740634290040123
+P1,Head+tail,8,irrelevant-time,7,100.0,2,0.05967742417661395
+P1,Head+tail,8,hop,5,0.0,3,0.010027868781513202
+P1,Head+tail,8,irrelevant-hop,7,0.0,3,0.03658581076602531
+P1,Head+tail,8,noise,2,25.0,4,0.05257973254385443
+P1,Head+tail,8,irrelevant-noise,4,50.0,4,0.03587524271144589
+P1,Head+tail,8,swap,0,0.0,4,0.02126962241092954
+P1,Head+tail,8,irrelevant-swap,2,50.0,4,0.019134417781991663
+P1,Head+tail,8,negation,3,0.0,1,0.015805015331822492
+P1,Head+tail,8,irrelevant-negation,5,0.0,1,0.0035749117950455945
+P1,Head+tail,8,time,6,0.0,3,0.08686686621892209
+P1,Head+tail,8,irrelevant-time,0,0.0,3,0.018606404156953985
+P1,Head+tail,8,hop,3,0.0,1,0.013703902635762509
+P1,Head+tail,8,irrelevant-hop,5,0.0,1,0.0054106051237747515
+P1,Head+tail,8,noise,7,0.0,2,0.02862639161004983
+P1,Head+tail,8,irrelevant-noise,1,0.0,2,0.019202838259639043
+P1,Head+tail,8,swap,3,0.0,5,0.08790115717513595
+P1,Head+tail,8,irrelevant-swap,5,40.0,5,0.01799614874421353
+P1,Head+tail,8,negation,2,0.0,3,0.01842333736367316
+P1,Head+tail,8,irrelevant-negation,4,66.66666666666666,3,0.026411841361346503
+P1,Head+tail,8,time,4,0.0,2,0.019008778183509115
+P1,Head+tail,8,irrelevant-time,6,50.0,2,0.015660518755405497
+P1,Head+tail,8,hop,2,0.0,3,0.007943669479497817
+P1,Head+tail,8,irrelevant-hop,4,66.66666666666666,3,0.03786749445742057
+P1,Head+tail,8,swap,6,0.0,3,0.21012823310733228
+P1,Head+tail,8,irrelevant-swap,0,0.0,3,0.018520159196839033
+P1,Head+tail,8,negation,0,0.0,2,0.022468790354038343
+P1,Head+tail,8,irrelevant-negation,2,50.0,2,0.013909286355910228
+P1,Head+tail,8,time,1,0.0,2,0.07235673958895628
+P1,Head+tail,8,irrelevant-time,3,50.0,2,0.011786449746926223
+P1,Head+tail,8,hop,4,0.0,2,0.018847940080618734
+P1,Head+tail,8,irrelevant-hop,6,0.0,2,0.016057809638139454
+P1,Head+tail,8,noise,5,0.0,1,0.017512737175879596
+P1,Head+tail,8,irrelevant-noise,7,100.0,1,0.01395432740607563
+P1,Head+tail,8,negation,6,0.0,1,0.015275311438566221
+P1,Head+tail,8,irrelevant-negation,0,0.0,1,0.01726838491078002
+P1,Head+tail,8,time,2,0.0,2,0.03533329931389333
+P1,Head+tail,8,irrelevant-time,4,50.0,2,0.010255370915948943
+P1,Head+tail,8,hop,1,0.0,2,0.00811568342012442
+P1,Head+tail,8,irrelevant-hop,3,0.0,2,0.012513622156306933
+P1,Head+tail,8,noise,0,0.0,1,0.044097924602096834
+P1,Head+tail,8,irrelevant-noise,2,0.0,1,0.011124961211989727
+P1,Head+tail,8,negation,4,0.0,2,0.035661235540808287
+P1,Head+tail,8,irrelevant-negation,6,0.0,2,0.010897821048077632
+P1,Head+tail,8,time,3,0.0,2,0.04855891791781849
+P1,Head+tail,8,irrelevant-time,5,50.0,2,0.024530615126326538
+P1,Head+tail,8,noise,4,50.0,2,0.05255581062799992
+P1,Head+tail,8,irrelevant-noise,6,0.0,2,0.04588706950331863
+P1,Head+tail,8,hop,0,0.0,1,0.006001607894262061
+P1,Head+tail,8,irrelevant-hop,2,0.0,1,0.0026061638284116256
+P1,Head+tail,8,noise,6,50.0,2,0.01156994177139856
+P1,Head+tail,8,irrelevant-noise,0,0.0,2,0.03866873646090726
+P1,Head+tail,8,hop,7,0.0,2,0.01637667010455855
+P1,Head+tail,8,irrelevant-hop,1,50.0,2,0.046840914123987464
+P1,Head+tail,8,swap,2,0.0,1,0.01627056121906758
+P1,Head+tail,8,irrelevant-swap,4,0.0,1,0.03434665531011607
+P1,Head+tail,8,negation,7,50.0,2,0.010989520961681924
+P1,Head+tail,8,irrelevant-negation,1,50.0,2,0.038114425193351224
+dev,Full,1,swap,6,0.0,2,0.0
+dev,Full,1,irrelevant-swap,0,0.0,2,0.0
+dev,Full,1,negation,4,0.0,2,0.0
+dev,Full,1,irrelevant-negation,6,0.0,2,0.0
+dev,Full,1,time,1,0.0,2,0.0
+dev,Full,1,irrelevant-time,3,0.0,2,0.0
+dev,Full,1,hop,0,0.0,2,0.0
+dev,Full,1,irrelevant-hop,2,50.0,2,0.0
+dev,Full,1,noise,1,50.0,2,0.0
+dev,Full,1,irrelevant-noise,3,0.0,2,0.0
+dev,Full,1,swap,4,0.0,1,0.0
+dev,Full,1,irrelevant-swap,6,0.0,1,0.0
+dev,Full,1,time,4,0.0,1,0.0
+dev,Full,1,irrelevant-time,6,0.0,1,0.0
+dev,Full,1,noise,0,0.0,1,0.0
+dev,Full,1,irrelevant-noise,2,100.0,1,0.0
+dev,Full,1,swap,7,0.0,4,0.0
+dev,Full,1,irrelevant-swap,1,25.0,4,0.0
+dev,Full,1,negation,7,0.0,1,0.0
+dev,Full,1,irrelevant-negation,1,100.0,1,0.0
+dev,Full,1,time,6,0.0,1,0.0
+dev,Full,1,irrelevant-time,0,100.0,1,0.0
+dev,Full,1,hop,1,0.0,3,0.0
+dev,Full,1,irrelevant-hop,3,0.0,3,0.0
+dev,Full,1,noise,4,100.0,2,0.0
+dev,Full,1,irrelevant-noise,6,0.0,2,0.0
+dev,Full,1,negation,1,0.0,1,0.0
+dev,Full,1,irrelevant-negation,3,0.0,1,0.0
+dev,Full,1,time,2,0.0,1,0.0
+dev,Full,1,irrelevant-time,4,0.0,1,0.0
+dev,Full,1,hop,4,0.0,2,0.0
+dev,Full,1,irrelevant-hop,6,50.0,2,0.0
+dev,Full,1,noise,6,0.0,2,0.0
+dev,Full,1,irrelevant-noise,0,50.0,2,0.0
+dev,Full,1,negation,6,0.0,3,0.0
+dev,Full,1,irrelevant-negation,0,33.33333333333333,3,0.0
+dev,Full,1,time,0,0.0,1,0.0
+dev,Full,1,irrelevant-time,2,0.0,1,0.0
+dev,Full,1,hop,6,0.0,1,0.0
+dev,Full,1,irrelevant-hop,0,0.0,1,0.0
+dev,Full,1,time,7,0.0,1,0.0
+dev,Full,1,irrelevant-time,1,0.0,1,0.0
+dev,Full,1,noise,7,0.0,1,0.0
+dev,Full,1,irrelevant-noise,1,100.0,1,0.0
+dev,Full,1,time,3,0.0,1,0.0
+dev,Full,1,irrelevant-time,5,100.0,1,0.0
+dev,Full,1,swap,5,0.0,1,0.0
+dev,Full,1,irrelevant-swap,7,0.0,1,0.0
+dev,Full,1,negation,3,0.0,1,0.0
+dev,Full,1,irrelevant-negation,5,0.0,1,0.0
+dev,Empty,1,swap,6,0.0,2,0.04120509016581179
+dev,Empty,1,irrelevant-swap,0,0.0,2,0.025186846882804818
+dev,Empty,1,negation,4,0.0,2,0.02445906213003969
+dev,Empty,1,irrelevant-negation,6,0.0,2,0.011906176035608444
+dev,Empty,1,time,1,0.0,2,0.044507688602721404
+dev,Empty,1,irrelevant-time,3,0.0,2,0.06537599227228902
+dev,Empty,1,hop,0,0.0,2,0.01046381621179765
+dev,Empty,1,irrelevant-hop,2,50.0,2,0.013918681308893259
+dev,Empty,1,noise,1,50.0,2,0.04523477191668638
+dev,Empty,1,irrelevant-noise,3,0.0,2,0.028729485476328934
+dev,Empty,1,swap,4,0.0,1,0.010509571545785643
+dev,Empty,1,irrelevant-swap,6,0.0,1,0.00898307836308552
+dev,Empty,1,time,4,0.0,1,0.0686229547107296
+dev,Empty,1,irrelevant-time,6,0.0,1,0.016735148913109482
+dev,Empty,1,noise,0,0.0,1,0.022108210598869554
+dev,Empty,1,irrelevant-noise,2,100.0,1,0.016777799521299926
+dev,Empty,1,swap,7,0.0,4,0.04332308108044042
+dev,Empty,1,irrelevant-swap,1,25.0,4,0.026954566301007857
+dev,Empty,1,negation,7,0.0,1,0.013873541292068085
+dev,Empty,1,irrelevant-negation,1,100.0,1,0.018823843306461887
+dev,Empty,1,time,6,0.0,1,0.03032280568175169
+dev,Empty,1,irrelevant-time,0,100.0,1,0.06048112452052422
+dev,Empty,1,hop,1,0.0,3,0.0147986336850301
+dev,Empty,1,irrelevant-hop,3,0.0,3,0.020152038239348927
+dev,Empty,1,noise,4,100.0,2,0.04477099808910411
+dev,Empty,1,irrelevant-noise,6,0.0,2,0.014934017429650977
+dev,Empty,1,negation,1,0.0,1,0.016575307618162807
+dev,Empty,1,irrelevant-negation,3,0.0,1,0.03427886790257029
+dev,Empty,1,time,2,0.0,1,0.03328683028877054
+dev,Empty,1,irrelevant-time,4,0.0,1,0.018947469159424114
+dev,Empty,1,hop,4,0.0,2,0.012468744670625583
+dev,Empty,1,irrelevant-hop,6,50.0,2,0.02316409447848554
+dev,Empty,1,noise,6,0.0,2,0.013843346942272248
+dev,Empty,1,irrelevant-noise,0,50.0,2,0.02657848771396139
+dev,Empty,1,negation,6,0.0,3,0.02270015626449947
+dev,Empty,1,irrelevant-negation,0,33.33333333333333,3,0.04136370896336445
+dev,Empty,1,time,0,0.0,1,0.013534174024962847
+dev,Empty,1,irrelevant-time,2,0.0,1,0.0209864666379642
+dev,Empty,1,hop,6,0.0,1,0.007830960895764502
+dev,Empty,1,irrelevant-hop,0,0.0,1,0.005537375988044722
+dev,Empty,1,time,7,0.0,1,0.03279149311286474
+dev,Empty,1,irrelevant-time,1,0.0,1,0.017533629303806482
+dev,Empty,1,noise,7,0.0,1,0.00934695981653911
+dev,Empty,1,irrelevant-noise,1,100.0,1,0.012091074548637823
+dev,Empty,1,time,3,0.0,1,0.03142292247462365
+dev,Empty,1,irrelevant-time,5,100.0,1,0.025226794594811683
+dev,Empty,1,swap,5,0.0,1,0.009642472442143488
+dev,Empty,1,irrelevant-swap,7,0.0,1,0.020317782440220762
+dev,Empty,1,negation,3,0.0,1,0.032334882788164154
+dev,Empty,1,irrelevant-negation,5,0.0,1,0.050508457691688435
+dev,Wrong document,1,swap,6,0.0,2,0.030815306206259135
+dev,Wrong document,1,irrelevant-swap,0,0.0,2,0.004000190058730396
+dev,Wrong document,1,negation,4,0.0,2,0.0681918563697289
+dev,Wrong document,1,irrelevant-negation,6,0.0,2,0.003717592649330533
+dev,Wrong document,1,time,1,0.0,2,0.04670899544376244
+dev,Wrong document,1,irrelevant-time,3,0.0,2,0.002469608927761188
+dev,Wrong document,1,hop,0,0.0,2,0.01638401597392422
+dev,Wrong document,1,irrelevant-hop,2,50.0,2,0.004679738094165419
+dev,Wrong document,1,noise,1,50.0,2,0.023592639038025897
+dev,Wrong document,1,irrelevant-noise,3,0.0,2,0.04159302397885488
+dev,Wrong document,1,swap,4,0.0,1,0.0043470043235995055
+dev,Wrong document,1,irrelevant-swap,6,0.0,1,0.004572973287772864
+dev,Wrong document,1,time,4,0.0,1,0.1768623263617998
+dev,Wrong document,1,irrelevant-time,6,0.0,1,0.0036667391676966136
+dev,Wrong document,1,noise,0,0.0,1,0.0035784490092266924
+dev,Wrong document,1,irrelevant-noise,2,100.0,1,0.006667497315739466
+dev,Wrong document,1,swap,7,0.0,4,0.07481184513141263
+dev,Wrong document,1,irrelevant-swap,1,25.0,4,0.003990700539846714
+dev,Wrong document,1,negation,7,0.0,1,0.033291802608688505
+dev,Wrong document,1,irrelevant-negation,1,100.0,1,0.0018477605272954802
+dev,Wrong document,1,time,6,0.0,1,0.018341179044033713
+dev,Wrong document,1,irrelevant-time,0,100.0,1,0.004875094957547105
+dev,Wrong document,1,hop,1,0.0,3,0.0088297131109223
+dev,Wrong document,1,irrelevant-hop,3,0.0,3,0.004778872846894346
+dev,Wrong document,1,noise,4,100.0,2,0.016853526254081184
+dev,Wrong document,1,irrelevant-noise,6,0.0,2,0.0034148242087678753
+dev,Wrong document,1,negation,1,0.0,1,0.011163676179982577
+dev,Wrong document,1,irrelevant-negation,3,0.0,1,0.027924841011727933
+dev,Wrong document,1,time,2,0.0,1,0.00817288766498553
+dev,Wrong document,1,irrelevant-time,4,0.0,1,0.0
+dev,Wrong document,1,hop,4,0.0,2,0.016794973896472692
+dev,Wrong document,1,irrelevant-hop,6,50.0,2,0.0063303067923700185
+dev,Wrong document,1,noise,6,0.0,2,0.003866882584231411
+dev,Wrong document,1,irrelevant-noise,0,50.0,2,0.007964461643642225
+dev,Wrong document,1,negation,6,0.0,3,0.051481921961198086
+dev,Wrong document,1,irrelevant-negation,0,33.33333333333333,3,0.0029881897445677777
+dev,Wrong document,1,time,0,0.0,1,0.010542190418013114
+dev,Wrong document,1,irrelevant-time,2,0.0,1,0.0066776264306907555
+dev,Wrong document,1,hop,6,0.0,1,0.0
+dev,Wrong document,1,irrelevant-hop,0,0.0,1,0.00481323138884285
+dev,Wrong document,1,time,7,0.0,1,0.02546779059820916
+dev,Wrong document,1,irrelevant-time,1,0.0,1,0.003472550010938178
+dev,Wrong document,1,noise,7,0.0,1,0.0038083826701014864
+dev,Wrong document,1,irrelevant-noise,1,100.0,1,0.004643286494451449
+dev,Wrong document,1,time,3,0.0,1,0.006935025074635856
+dev,Wrong document,1,irrelevant-time,5,100.0,1,0.0022127800550527437
+dev,Wrong document,1,swap,5,0.0,1,0.016731617271815716
+dev,Wrong document,1,irrelevant-swap,7,0.0,1,0.004514476999952923
+dev,Wrong document,1,negation,3,0.0,1,0.07801972053165354
+dev,Wrong document,1,irrelevant-negation,5,0.0,1,0.004779813622102083
+dev,Head+tail,4,swap,6,0.0,2,0.021907879094869853
+dev,Head+tail,4,irrelevant-swap,0,0.0,2,0.015541044362807808
+dev,Head+tail,4,negation,4,0.0,2,0.018151494990040425
+dev,Head+tail,4,irrelevant-negation,6,0.0,2,0.008289004861428697
+dev,Head+tail,4,time,1,0.0,2,0.024652864605416082
+dev,Head+tail,4,irrelevant-time,3,0.0,2,0.054208508437565965
+dev,Head+tail,4,hop,0,0.0,2,0.0066404557852730705
+dev,Head+tail,4,irrelevant-hop,2,50.0,2,0.00893393451305121
+dev,Head+tail,4,noise,1,50.0,2,0.037077325386450574
+dev,Head+tail,4,irrelevant-noise,3,0.0,2,0.022052813439339645
+dev,Head+tail,4,swap,4,0.0,1,0.010509571545785643
+dev,Head+tail,4,irrelevant-swap,6,0.0,1,0.007165778094022014
+dev,Head+tail,4,time,4,0.0,1,0.07472458095010506
+dev,Head+tail,4,irrelevant-time,6,0.0,1,0.011807456495506446
+dev,Head+tail,4,noise,0,0.0,1,0.0034116828335097335
+dev,Head+tail,4,irrelevant-noise,2,100.0,1,0.01641071405822734
+dev,Head+tail,4,swap,7,0.0,4,0.0610744393996492
+dev,Head+tail,4,irrelevant-swap,1,25.0,4,0.012829558827973821
+dev,Head+tail,4,negation,7,0.0,1,0.004188692276665032
+dev,Head+tail,4,irrelevant-negation,1,100.0,1,0.00827534093636615
+dev,Head+tail,4,time,6,0.0,1,0.021504475454879855
+dev,Head+tail,4,irrelevant-time,0,100.0,1,0.0049033589636579555
+dev,Head+tail,4,hop,1,0.0,3,0.01122110728002018
+dev,Head+tail,4,irrelevant-hop,3,0.0,3,0.01901690632450343
+dev,Head+tail,4,noise,4,100.0,2,0.037571701381502495
+dev,Head+tail,4,irrelevant-noise,6,0.0,2,0.009530705231122443
+dev,Head+tail,4,negation,1,0.0,1,0.005739829649498527
+dev,Head+tail,4,irrelevant-negation,3,0.0,1,0.03427886790257029
+dev,Head+tail,4,time,2,0.0,1,0.04282586754023217
+dev,Head+tail,4,irrelevant-time,4,0.0,1,0.018977017584284835
+dev,Head+tail,4,hop,4,0.0,2,0.016455932702502132
+dev,Head+tail,4,irrelevant-hop,6,50.0,2,0.016202552688620107
+dev,Head+tail,4,noise,6,0.0,2,0.023310907023717947
+dev,Head+tail,4,irrelevant-noise,0,50.0,2,0.013071000481195383
+dev,Head+tail,4,negation,6,0.0,3,0.015475465473236609
+dev,Head+tail,4,irrelevant-negation,0,33.33333333333333,3,0.00835273824918433
+dev,Head+tail,4,time,0,0.0,1,0.005740031835201713
+dev,Head+tail,4,irrelevant-time,2,0.0,1,0.010662369382777502
+dev,Head+tail,4,hop,6,0.0,1,0.0009461772202240667
+dev,Head+tail,4,irrelevant-hop,0,0.0,1,0.002625679674299442
+dev,Head+tail,4,time,7,0.0,1,0.006949196158995762
+dev,Head+tail,4,irrelevant-time,1,0.0,1,0.01532368792206148
+dev,Head+tail,4,noise,7,0.0,1,0.0011425148010304458
+dev,Head+tail,4,irrelevant-noise,1,100.0,1,0.008030247966112184
+dev,Head+tail,4,time,3,0.0,1,0.003627427904807739
+dev,Head+tail,4,irrelevant-time,5,100.0,1,0.022865418253778635
+dev,Head+tail,4,swap,5,0.0,1,0.00669115626278229
+dev,Head+tail,4,irrelevant-swap,7,0.0,1,0.006864062737319286
+dev,Head+tail,4,negation,3,0.0,1,0.024859182970295324
+dev,Head+tail,4,irrelevant-negation,5,0.0,1,0.01701822466296036
+dev,Head+tail,8,swap,6,0.0,2,0.022109138352612558
+dev,Head+tail,8,irrelevant-swap,0,0.0,2,0.010793032895862765
+dev,Head+tail,8,negation,4,0.0,2,0.02198805863942684
+dev,Head+tail,8,irrelevant-negation,6,0.0,2,0.013450888807725197
+dev,Head+tail,8,time,1,0.0,2,0.024435007064285245
+dev,Head+tail,8,irrelevant-time,3,0.0,2,0.05414322600742965
+dev,Head+tail,8,hop,0,0.0,2,0.006185522651119931
+dev,Head+tail,8,irrelevant-hop,2,50.0,2,0.008498699757018635
+dev,Head+tail,8,noise,1,50.0,2,0.04386235573753775
+dev,Head+tail,8,irrelevant-noise,3,0.0,2,0.026917022228098483
+dev,Head+tail,8,swap,4,0.0,1,0.012426648353547353
+dev,Head+tail,8,irrelevant-swap,6,0.0,1,0.007930416381779447
+dev,Head+tail,8,time,4,0.0,1,0.07802743875698623
+dev,Head+tail,8,irrelevant-time,6,0.0,1,0.017617009452074277
+dev,Head+tail,8,noise,0,0.0,1,0.007581807156937698
+dev,Head+tail,8,irrelevant-noise,2,100.0,1,0.011102385474052501
+dev,Head+tail,8,swap,7,0.0,4,0.03544041476882539
+dev,Head+tail,8,irrelevant-swap,1,25.0,4,0.01952597474857799
+dev,Head+tail,8,negation,7,0.0,1,0.009987540782606552
+dev,Head+tail,8,irrelevant-negation,1,100.0,1,0.010557129763524346
+dev,Head+tail,8,time,6,0.0,1,0.021092677173377407
+dev,Head+tail,8,irrelevant-time,0,100.0,1,0.041665699912048416
+dev,Head+tail,8,hop,1,0.0,3,0.010113142357063535
+dev,Head+tail,8,irrelevant-hop,3,0.0,3,0.026860031185972067
+dev,Head+tail,8,noise,4,100.0,2,0.037731397120638804
+dev,Head+tail,8,irrelevant-noise,6,0.0,2,0.011049788112043145
+dev,Head+tail,8,negation,1,0.0,1,0.004510376930391066
+dev,Head+tail,8,irrelevant-negation,3,0.0,1,0.03668909648283178
+dev,Head+tail,8,time,2,0.0,1,0.04282586754023217
+dev,Head+tail,8,irrelevant-time,4,0.0,1,0.027271225166049677
+dev,Head+tail,8,hop,4,0.0,2,0.018168211203097438
+dev,Head+tail,8,irrelevant-hop,6,50.0,2,0.01732124979499479
+dev,Head+tail,8,noise,6,0.0,2,0.03054838036787107
+dev,Head+tail,8,irrelevant-noise,0,50.0,2,0.010204218706510124
+dev,Head+tail,8,negation,6,0.0,3,0.015569369431810129
+dev,Head+tail,8,irrelevant-negation,0,33.33333333333333,3,0.02472437871047304
+dev,Head+tail,8,time,0,0.0,1,0.0073149857451809
+dev,Head+tail,8,irrelevant-time,2,0.0,1,0.015335083194095423
+dev,Head+tail,8,hop,6,0.0,1,0.0036942929073787547
+dev,Head+tail,8,irrelevant-hop,0,0.0,1,0.0014439694166528548
+dev,Head+tail,8,time,7,0.0,1,0.008649736748696374
+dev,Head+tail,8,irrelevant-time,1,0.0,1,0.009090380527994185
+dev,Head+tail,8,noise,7,0.0,1,0.0014963267817911757
+dev,Head+tail,8,irrelevant-noise,1,100.0,1,0.008030247966112184
+dev,Head+tail,8,time,3,0.0,1,0.015165907152367458
+dev,Head+tail,8,irrelevant-time,5,100.0,1,0.015210520763085435
+dev,Head+tail,8,swap,5,0.0,1,0.005592605604519728
+dev,Head+tail,8,irrelevant-swap,7,0.0,1,0.006864062737319286
+dev,Head+tail,8,negation,3,0.0,1,0.03023452728188817
+dev,Head+tail,8,irrelevant-negation,5,0.0,1,0.024016227312122225
+dev,Pooling,4,swap,6,0.0,2,0.057954342373056536
+dev,Pooling,4,irrelevant-swap,0,0.0,2,0.03734843704457345
+dev,Pooling,4,negation,4,0.0,2,0.019677606204664556
+dev,Pooling,4,irrelevant-negation,6,0.0,2,0.005112055467112549
+dev,Pooling,4,time,1,0.0,2,0.02305046067707927
+dev,Pooling,4,irrelevant-time,3,0.0,2,0.03145309622771979
+dev,Pooling,4,hop,0,0.0,2,0.030908990142292484
+dev,Pooling,4,irrelevant-hop,2,50.0,2,0.020397271633344132
+dev,Pooling,4,noise,1,50.0,2,0.052428866656297986
+dev,Pooling,4,irrelevant-noise,3,0.0,2,0.043444629354283934
+dev,Pooling,4,swap,4,0.0,1,0.02331344509918398
+dev,Pooling,4,irrelevant-swap,6,0.0,1,0.011219875191221291
+dev,Pooling,4,time,4,0.0,1,0.07655259671172582
+dev,Pooling,4,irrelevant-time,6,0.0,1,0.019237992915209848
+dev,Pooling,4,noise,0,0.0,1,0.04981391683194417
+dev,Pooling,4,irrelevant-noise,2,100.0,1,0.037409662253315774
+dev,Pooling,4,swap,7,0.0,4,0.04199895199962205
+dev,Pooling,4,irrelevant-swap,1,25.0,4,0.02048015390998657
+dev,Pooling,4,negation,7,0.0,1,0.013340793505798849
+dev,Pooling,4,irrelevant-negation,1,100.0,1,0.021087697931991216
+dev,Pooling,4,time,6,0.0,1,0.042669801446498325
+dev,Pooling,4,irrelevant-time,0,100.0,1,0.0841496532580436
+dev,Pooling,4,hop,1,0.0,3,0.02876900210464484
+dev,Pooling,4,irrelevant-hop,3,0.0,3,0.031018336053413142
+dev,Pooling,4,noise,4,100.0,2,0.03890716683711073
+dev,Pooling,4,irrelevant-noise,6,0.0,2,0.01715100380797807
+dev,Pooling,4,negation,1,0.0,1,0.015840014311280487
+dev,Pooling,4,irrelevant-negation,3,0.0,1,0.044571202294832836
+dev,Pooling,4,time,2,0.0,1,0.032721685301452585
+dev,Pooling,4,irrelevant-time,4,0.0,1,0.0249562661616042
+dev,Pooling,4,hop,4,0.0,2,0.05793103959161589
+dev,Pooling,4,irrelevant-hop,6,50.0,2,0.023737280959238802
+dev,Pooling,4,noise,6,0.0,2,0.024494572326391618
+dev,Pooling,4,irrelevant-noise,0,50.0,2,0.04327465337102287
+dev,Pooling,4,negation,6,0.0,3,0.03553847886050525
+dev,Pooling,4,irrelevant-negation,0,33.33333333333333,3,0.044782827702348225
+dev,Pooling,4,time,0,0.0,1,0.00870830991016585
+dev,Pooling,4,irrelevant-time,2,0.0,1,0.041640313154615395
+dev,Pooling,4,hop,6,0.0,1,0.02304350445659181
+dev,Pooling,4,irrelevant-hop,0,0.0,1,0.007707509187307164
+dev,Pooling,4,time,7,0.0,1,0.028388223472269082
+dev,Pooling,4,irrelevant-time,1,0.0,1,0.025396393385466974
+dev,Pooling,4,noise,7,0.0,1,0.019974357395794177
+dev,Pooling,4,irrelevant-noise,1,100.0,1,0.023161452872324174
+dev,Pooling,4,time,3,0.0,1,0.017698338444228988
+dev,Pooling,4,irrelevant-time,5,100.0,1,0.03382052334465544
+dev,Pooling,4,swap,5,0.0,1,0.019205702987971182
+dev,Pooling,4,irrelevant-swap,7,0.0,1,0.020765690223859237
+dev,Pooling,4,negation,3,0.0,1,0.067655116460574
+dev,Pooling,4,irrelevant-negation,5,0.0,1,0.05464950588445795
+dev,Pooling,8,swap,6,0.0,2,0.057405677231811794
+dev,Pooling,8,irrelevant-swap,0,0.0,2,0.03807754504593704
+dev,Pooling,8,negation,4,0.0,2,0.027946468841529494
+dev,Pooling,8,irrelevant-negation,6,0.0,2,0.007001225891311534
+dev,Pooling,8,time,1,0.0,2,0.029262957756349493
+dev,Pooling,8,irrelevant-time,3,0.0,2,0.04507457426766991
+dev,Pooling,8,hop,0,0.0,2,0.030909026170788747
+dev,Pooling,8,irrelevant-hop,2,50.0,2,0.019579605821757187
+dev,Pooling,8,noise,1,50.0,2,0.03230032811231598
+dev,Pooling,8,irrelevant-noise,3,0.0,2,0.033431840829248105
+dev,Pooling,8,swap,4,0.0,1,0.021373771589598658
+dev,Pooling,8,irrelevant-swap,6,0.0,1,0.010865088478298583
+dev,Pooling,8,time,4,0.0,1,0.0731267861377641
+dev,Pooling,8,irrelevant-time,6,0.0,1,0.014675149217012243
+dev,Pooling,8,noise,0,0.0,1,0.021313694087587542
+dev,Pooling,8,irrelevant-noise,2,100.0,1,0.014882519962387477
+dev,Pooling,8,swap,7,0.0,4,0.04365678299561116
+dev,Pooling,8,irrelevant-swap,1,25.0,4,0.0283212732474994
+dev,Pooling,8,negation,7,0.0,1,0.013729251633903372
+dev,Pooling,8,irrelevant-negation,1,100.0,1,0.04241096596700175
+dev,Pooling,8,time,6,0.0,1,0.02439698485081617
+dev,Pooling,8,irrelevant-time,0,100.0,1,0.06014798781958474
+dev,Pooling,8,hop,1,0.0,3,0.03156637841709388
+dev,Pooling,8,irrelevant-hop,3,0.0,3,0.027287471384692393
+dev,Pooling,8,noise,4,100.0,2,0.05666610277125158
+dev,Pooling,8,irrelevant-noise,6,0.0,2,0.010056627850140986
+dev,Pooling,8,negation,1,0.0,1,0.024550327718531165
+dev,Pooling,8,irrelevant-negation,3,0.0,1,0.06004699817229354
+dev,Pooling,8,time,2,0.0,1,0.03426468722031046
+dev,Pooling,8,irrelevant-time,4,0.0,1,0.028886639390621444
+dev,Pooling,8,hop,4,0.0,2,0.04086221984138042
+dev,Pooling,8,irrelevant-hop,6,50.0,2,0.02275769867498285
+dev,Pooling,8,noise,6,0.0,2,0.012367543956586695
+dev,Pooling,8,irrelevant-noise,0,50.0,2,0.022517799289470133
+dev,Pooling,8,negation,6,0.0,3,0.03760377683542985
+dev,Pooling,8,irrelevant-negation,0,33.33333333333333,3,0.03939900958934072
+dev,Pooling,8,time,0,0.0,1,0.005295480625650054
+dev,Pooling,8,irrelevant-time,2,0.0,1,0.034264907295044354
+dev,Pooling,8,hop,6,0.0,1,0.021746979817311336
+dev,Pooling,8,irrelevant-hop,0,0.0,1,0.0030548712321207083
+dev,Pooling,8,time,7,0.0,1,0.027584960206526107
+dev,Pooling,8,irrelevant-time,1,0.0,1,0.01856893999472618
+dev,Pooling,8,noise,7,0.0,1,0.017434740314847076
+dev,Pooling,8,irrelevant-noise,1,100.0,1,0.018059861701613784
+dev,Pooling,8,time,3,0.0,1,0.038239490461691006
+dev,Pooling,8,irrelevant-time,5,0.0,1,0.08017650511880207
+dev,Pooling,8,swap,5,0.0,1,0.017353099650088223
+dev,Pooling,8,irrelevant-swap,7,0.0,1,0.016065958576533486
+dev,Pooling,8,negation,3,0.0,1,0.07262679930912955
+dev,Pooling,8,irrelevant-negation,5,0.0,1,0.058531620140857464
+dev,Warmup,4,swap,6,0.0,2,0.04417493736355819
+dev,Warmup,4,irrelevant-swap,0,0.0,2,0.046984308946984424
+dev,Warmup,4,negation,4,0.0,2,0.04543169726216886
+dev,Warmup,4,irrelevant-negation,6,0.0,2,0.022953799817621134
+dev,Warmup,4,time,1,0.0,2,0.05503579136735669
+dev,Warmup,4,irrelevant-time,3,0.0,2,0.06215963898303543
+dev,Warmup,4,hop,0,0.0,2,0.026239237612380614
+dev,Warmup,4,irrelevant-hop,2,50.0,2,0.02904324655648888
+dev,Warmup,4,noise,1,50.0,2,0.049827669225313474
+dev,Warmup,4,irrelevant-noise,3,0.0,2,0.04922567891882574
+dev,Warmup,4,swap,4,0.0,1,0.0352034789593547
+dev,Warmup,4,irrelevant-swap,6,0.0,1,0.02285891907026097
+dev,Warmup,4,time,4,0.0,1,0.10774351385272132
+dev,Warmup,4,irrelevant-time,6,0.0,1,0.022765202555433708
+dev,Warmup,4,noise,0,0.0,1,0.042481734371808744
+dev,Warmup,4,irrelevant-noise,2,0.0,1,0.029210597021221755
+dev,Warmup,4,swap,7,0.0,4,0.04689515902052367
+dev,Warmup,4,irrelevant-swap,1,50.0,4,0.03510653209158418
+dev,Warmup,4,negation,7,0.0,1,0.010040639783230687
+dev,Warmup,4,irrelevant-negation,1,0.0,1,0.04045245539685466
+dev,Warmup,4,time,6,0.0,1,0.04360497989291813
+dev,Warmup,4,irrelevant-time,0,0.0,1,0.09536290841016534
+dev,Warmup,4,hop,1,0.0,3,0.02493931787909505
+dev,Warmup,4,irrelevant-hop,3,0.0,3,0.035116489878897025
+dev,Warmup,4,noise,4,50.0,2,0.05930183828188247
+dev,Warmup,4,irrelevant-noise,6,0.0,2,0.01751334646198703
+dev,Warmup,4,negation,1,0.0,1,0.017558787501585328
+dev,Warmup,4,irrelevant-negation,3,0.0,1,0.07217317300737638
+dev,Warmup,4,time,2,0.0,1,0.05097641875929372
+dev,Warmup,4,irrelevant-time,4,100.0,1,0.04662611344768595
+dev,Warmup,4,hop,4,0.0,2,0.039695089415712
+dev,Warmup,4,irrelevant-hop,6,0.0,2,0.048452136223394685
+dev,Warmup,4,noise,6,0.0,2,0.024178074033308322
+dev,Warmup,4,irrelevant-noise,0,0.0,2,0.045824129505201566
+dev,Warmup,4,negation,6,0.0,3,0.08091912769288528
+dev,Warmup,4,irrelevant-negation,0,33.33333333333333,3,0.07335850959537045
+dev,Warmup,4,time,0,0.0,1,0.025849765926533645
+dev,Warmup,4,irrelevant-time,2,0.0,1,0.0447561213945413
+dev,Warmup,4,hop,6,0.0,1,0.01666091929874017
+dev,Warmup,4,irrelevant-hop,0,0.0,1,0.00667307916563698
+dev,Warmup,4,time,7,0.0,1,0.05436654744094383
+dev,Warmup,4,irrelevant-time,1,100.0,1,0.028906460907576505
+dev,Warmup,4,noise,7,0.0,1,0.01392672820009308
+dev,Warmup,4,irrelevant-noise,1,100.0,1,0.016225583033368345
+dev,Warmup,4,time,3,0.0,1,0.03060939617919706
+dev,Warmup,4,irrelevant-time,5,100.0,1,0.03946922122017295
+dev,Warmup,4,swap,5,0.0,1,0.024486742377986953
+dev,Warmup,4,irrelevant-swap,7,0.0,1,0.04053077545056972
+dev,Warmup,4,negation,3,0.0,1,0.06381275540208237
+dev,Warmup,4,irrelevant-negation,5,0.0,1,0.048803814295222785
+dev,Warmup,8,swap,6,0.0,2,0.0480778244363657
+dev,Warmup,8,irrelevant-swap,0,0.0,2,0.05310766825486727
+dev,Warmup,8,negation,4,0.0,2,0.04671066314167116
+dev,Warmup,8,irrelevant-negation,6,0.0,2,0.02744657148881013
+dev,Warmup,8,time,1,0.0,2,0.05717160931085136
+dev,Warmup,8,irrelevant-time,3,0.0,2,0.06627192977342267
+dev,Warmup,8,hop,0,0.0,2,0.021595164658952063
+dev,Warmup,8,irrelevant-hop,2,50.0,2,0.031686453154740654
+dev,Warmup,8,noise,1,50.0,2,0.06052498673399873
+dev,Warmup,8,irrelevant-noise,3,0.0,2,0.04804786010364208
+dev,Warmup,8,swap,4,0.0,1,0.0369536192456205
+dev,Warmup,8,irrelevant-swap,6,0.0,1,0.020010999575489328
+dev,Warmup,8,time,4,0.0,1,0.11480534686215015
+dev,Warmup,8,irrelevant-time,6,0.0,1,0.027638964305793975
+dev,Warmup,8,noise,0,0.0,1,0.04504981913515611
+dev,Warmup,8,irrelevant-noise,2,100.0,1,0.035969420516908567
+dev,Warmup,8,swap,7,0.0,4,0.06121502120008131
+dev,Warmup,8,irrelevant-swap,1,25.0,4,0.04439004173649529
+dev,Warmup,8,negation,7,0.0,1,0.010554628502918427
+dev,Warmup,8,irrelevant-negation,1,0.0,1,0.04463049117859247
+dev,Warmup,8,time,6,0.0,1,0.04049160709687734
+dev,Warmup,8,irrelevant-time,0,100.0,1,0.08218429361590453
+dev,Warmup,8,hop,1,0.0,3,0.023538770872207692
+dev,Warmup,8,irrelevant-hop,3,0.0,3,0.03705435257046447
+dev,Warmup,8,noise,4,50.0,2,0.06689157168651733
+dev,Warmup,8,irrelevant-noise,6,0.0,2,0.018876694732977657
+dev,Warmup,8,negation,1,0.0,1,0.023562573001606142
+dev,Warmup,8,irrelevant-negation,3,0.0,1,0.04430774772769776
+dev,Warmup,8,time,2,0.0,1,0.05336738455756868
+dev,Warmup,8,irrelevant-time,4,0.0,1,0.0496879030653255
+dev,Warmup,8,hop,4,0.0,2,0.03979905112050681
+dev,Warmup,8,irrelevant-hop,6,50.0,2,0.047655022882900175
+dev,Warmup,8,noise,6,0.0,2,0.02182989973834096
+dev,Warmup,8,irrelevant-noise,0,0.0,2,0.04504090873299387
+dev,Warmup,8,negation,6,33.33333333333333,3,0.05796965242387461
+dev,Warmup,8,irrelevant-negation,0,33.33333333333333,3,0.07691891687467986
+dev,Warmup,8,time,0,0.0,1,0.023893888075900795
+dev,Warmup,8,irrelevant-time,2,0.0,1,0.05164971304182565
+dev,Warmup,8,hop,6,0.0,1,0.02217474477264844
+dev,Warmup,8,irrelevant-hop,0,0.0,1,0.013447693270442698
+dev,Warmup,8,time,7,0.0,1,0.04905610208572025
+dev,Warmup,8,irrelevant-time,1,0.0,1,0.03984079526833933
+dev,Warmup,8,noise,7,0.0,1,0.016047304085714916
+dev,Warmup,8,irrelevant-noise,1,100.0,1,0.02055344404297974
+dev,Warmup,8,time,3,0.0,1,0.03333842327765833
+dev,Warmup,8,irrelevant-time,5,100.0,1,0.03383414920892028
+dev,Warmup,8,swap,5,100.0,1,0.03477930507586296
+dev,Warmup,8,irrelevant-swap,7,0.0,1,0.04371352417067731
+dev,Warmup,8,negation,3,0.0,1,0.05066764330620365
+dev,Warmup,8,irrelevant-negation,5,0.0,1,0.05422056035003538

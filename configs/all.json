@@ -1,0 +1,32 @@
+{
+  "model": "models/Llama-3.2-3B",
+  "seed": [
+    17,
+    29,
+    41
+  ],
+  "ratios": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "width": 256,
+  "steps": 500,
+  "accum": 8,
+  "train": 2000,
+  "dev": 300,
+  "test": 500,
+  "cal": 500,
+  "full_train": 10000,
+  "route_train": 500,
+  "epochs": 12,
+  "epsilon": 0.1,
+  "warm": 10,
+  "reps": 30,
+  "bootstrap": 10000,
+  "span": 128,
+  "gate": true
+}
