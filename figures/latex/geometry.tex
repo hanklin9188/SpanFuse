@@ -1,0 +1,48 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,font=\large] at (0.0000,0.9000) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{Teacher edit rank ($n=300$)}};
+\begin{axis}[at={(.8cm,-4.35cm)},anchor=south west,width=6.6cm,height=4.7cm,scale only axis,
+        axis lines=left,axis line style={muted,-},xtick={1,2,3,4},xlabel={Directions for 95\% energy},
+        ymajorgrids,grid style={grid},xmin=.5,xmax=4.5,ymin=0,ymax=210]
+        \addplot[ybar,bar width=24pt,fill=blue,draw=none,nodes near coords,text=ink] coordinates {(1,4) (2,19) (3,96) (4,181)};
+\end{axis}
+\node[anchor=west,inner sep=0pt,font=\large] at (8.7000,0.9000) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{Geometry minus control (F1)}};
+\draw[grid] (11.899999999999999,.35)--(11.899999999999999,-4.34);
+\node[text=muted] at (11.9000,-4.6600) {$-10$};
+\draw[muted,dashed] (12.947999999999999,.35)--(12.947999999999999,-4.34);
+\node[text=muted] at (12.9480,-4.6600) {$0$};
+\draw[grid] (13.995999999999999,.35)--(13.995999999999999,-4.34);
+\node[text=muted] at (13.9960,-4.6600) {$10$};
+\draw[grid] (15.043999999999999,.35)--(15.043999999999999,-4.34);
+\node[text=muted] at (15.0440,-4.6600) {$20$};
+\draw[grid] (16.092,.35)--(16.092,-4.34);
+\node[text=muted] at (16.0920,-4.6600) {$30$};
+\draw[grid] (17.14,.35)--(17.14,-4.34);
+\node[text=muted] at (17.1400,-4.6600) {$40$};
+\node[anchor=west,inner sep=0pt] at (8.7000,0.0000) {SQuAD / budget};
+\draw[blue,thick,|-|] (12.280504758522726,0.0)--(13.148434589151316,0.0);\fill[blue] (12.722206956918352,0.0) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (8.7000,-0.7900) {SQuAD / iso.};
+\draw[blue,thick,|-|] (12.353297064752036,-0.79)--(13.239760407104129,-0.79);\fill[blue] (12.811390301120447,-0.79) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (8.7000,-1.5800) {SQuAD / rank 1};
+\draw[blue,thick,|-|] (12.56492880653864,-1.58)--(13.466677389930329,-1.58);\fill[blue] (13.014049511354656,-1.58) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (8.7000,-2.3700) {Hotpot / budget};
+\draw[berry,thick,|-|] (12.034547916666666,-2.37)--(13.803138888888888,-2.37);\fill[berry] (12.94436111111111,-2.37) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (8.7000,-3.1600) {Hotpot / iso.};
+\draw[berry,thick,|-|] (13.711146368582396,-3.16)--(16.247825884817793,-3.16);\fill[berry] (14.990133666986607,-3.16) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (8.7000,-3.9500) {Hotpot / rank 1};
+\draw[berry,thick,|-|] (12.074666666666666,-3.95)--(13.821333333333332,-3.95);\fill[berry] (12.980749999999999,-3.95) circle (2.7pt);
+\node[text=muted] at (14.3000,-5.4200) {Paired 95\% intervals};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,59 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.0000) {Blind};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.7600) {V4};
+\fill[tint] (0,-1.8848) rectangle (18.4,-1.1552);
+\node[anchor=west,inner sep=0pt,text=berry] at (0.0300,-1.5200) {\textbf{Direct}};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-2.2800) {Raw};
+\node[anchor=west,inner sep=0pt,font=\large] at (3.8700,0.7600) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{Evidence visible}};
+\draw[grid,line width=.45pt] (3.87,.28) -- (3.87,-2.698);
+\node[text=muted,font=\footnotesize] at (3.8700,-2.9680) {0};
+\draw[grid,line width=.45pt] (5.265000000000001,.28) -- (5.265000000000001,-2.698);
+\node[text=muted,font=\footnotesize] at (5.2650,-2.9680) {50};
+\draw[grid,line width=.45pt] (6.66,.28) -- (6.66,-2.698);
+\node[text=muted,font=\footnotesize] at (6.6600,-2.9680) {100};
+\draw[grid,line width=.45pt] (8.055,.28) -- (8.055,-2.698);
+\node[text=muted,font=\footnotesize] at (8.0550,-2.9680) {150};
+\draw[grid,line width=.45pt] (9.45,.28) -- (9.45,-2.698);
+\node[text=muted,font=\footnotesize] at (9.4500,-2.9680) {200};
+\fill[slate] (3.87,-0.155) rectangle (4.0374,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (4.1574,-0.0000) {6};
+\fill[blue] (3.87,-0.915) rectangle (4.428,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (4.5480,-0.7600) {20};
+\fill[berry] (3.87,-1.675) rectangle (5.265000000000001,-1.365);
+\node[anchor=west,inner sep=0pt,text=berry] at (5.3850,-1.5200) {\textbf{50}};
+\fill[muted] (3.87,-2.435) rectangle (5.5998,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (5.7198,-2.2800) {62};
+\node[anchor=west,inner sep=0pt,font=\large] at (11.2700,0.7600) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{Evidence missed}};
+\draw[grid,line width=.45pt] (11.27,.28) -- (11.27,-2.698);
+\node[text=muted,font=\footnotesize] at (11.2700,-2.9680) {0};
+\draw[grid,line width=.45pt] (12.665,.28) -- (12.665,-2.698);
+\node[text=muted,font=\footnotesize] at (12.6650,-2.9680) {50};
+\draw[grid,line width=.45pt] (14.059999999999999,.28) -- (14.059999999999999,-2.698);
+\node[text=muted,font=\footnotesize] at (14.0600,-2.9680) {100};
+\draw[grid,line width=.45pt] (15.455,.28) -- (15.455,-2.698);
+\node[text=muted,font=\footnotesize] at (15.4550,-2.9680) {150};
+\draw[grid,line width=.45pt] (16.85,.28) -- (16.85,-2.698);
+\node[text=muted,font=\footnotesize] at (16.8500,-2.9680) {200};
+\fill[slate] (11.27,-0.155) rectangle (16.6826,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (16.8026,-0.0000) {194};
+\fill[blue] (11.27,-0.915) rectangle (16.292,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (16.4120,-0.7600) {180};
+\fill[berry] (11.27,-1.675) rectangle (15.454999999999998,-1.365);
+\node[anchor=west,inner sep=0pt,text=berry] at (15.5750,-1.5200) {\textbf{150}};
+\fill[muted] (11.27,-2.435) rectangle (15.120199999999999,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (15.2402,-2.2800) {138};
+\end{tikzpicture}
+\end{document}

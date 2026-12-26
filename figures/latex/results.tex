@@ -1,0 +1,55 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,font=\large] at (0.0000,0.9000) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{Document controls (80 groups)}};
+\draw[grid] (3.2,.35)--(3.2,-2.7600000000000002);
+\node[text=muted] at (3.2000,-3.0800) {$-12$};
+\draw[grid] (4.51,.35)--(4.51,-2.7600000000000002);
+\node[text=muted] at (4.5100,-3.0800) {$-8$};
+\draw[grid] (5.82,.35)--(5.82,-2.7600000000000002);
+\node[text=muted] at (5.8200,-3.0800) {$-4$};
+\draw[muted,dashed] (7.130000000000001,.35)--(7.130000000000001,-2.7600000000000002);
+\node[text=muted] at (7.1300,-3.0800) {$0$};
+\draw[grid] (8.440000000000001,.35)--(8.440000000000001,-2.7600000000000002);
+\node[text=muted] at (8.4400,-3.0800) {$4$};
+\node[anchor=west,inner sep=0pt] at (0.0000,0.0000) {Empty};
+\draw[blue,thick,|-|] (5.901875,0.0)--(7.130000000000001,0.0);\fill[blue] (6.5159375,0.0) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-0.7900) {Wrong document};
+\draw[blue,thick,|-|] (6.5159375,-0.79)--(7.130000000000001,-0.79);\fill[blue] (6.9253125,-0.79) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-1.5800) {Head+tail $4\times$};
+\draw[blue,thick,|-|] (6.31125,-1.58)--(7.539375000000001,-1.58);\fill[blue] (6.9253125,-1.58) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-2.3700) {Head+tail $8\times$};
+\draw[blue,thick,|-|] (6.106562500000001,-2.37)--(7.7440625,-2.37);\fill[blue] (6.9253125,-2.37) circle (2.7pt);
+\node[anchor=west,inner sep=0pt,font=\large] at (9.6000,0.9000) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{Early baselines (40 groups)}};
+\draw[grid] (12.8,.35)--(12.8,-2.7600000000000002);
+\node[text=muted] at (12.8000,-3.0800) {$-12$};
+\draw[grid] (14.110000000000001,.35)--(14.110000000000001,-2.7600000000000002);
+\node[text=muted] at (14.1100,-3.0800) {$-8$};
+\draw[grid] (15.420000000000002,.35)--(15.420000000000002,-2.7600000000000002);
+\node[text=muted] at (15.4200,-3.0800) {$-4$};
+\draw[muted,dashed] (16.73,.35)--(16.73,-2.7600000000000002);
+\node[text=muted] at (16.7300,-3.0800) {$0$};
+\draw[grid] (18.04,.35)--(18.04,-2.7600000000000002);
+\node[text=muted] at (18.0400,-3.0800) {$4$};
+\node[anchor=west,inner sep=0pt] at (9.6000,0.0000) {Pooling $4\times$};
+\draw[berry,thick,|-|] (16.73,0.0)--(16.73,0.0);\fill[berry] (16.73,0.0) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.6000,-0.7900) {Pooling $8\times$};
+\draw[berry,thick,|-|] (15.501875000000002,-0.79)--(16.73,-0.79);\fill[berry] (16.320625,-0.79) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.6000,-1.5800) {Warmup $4\times$};
+\draw[berry,thick,|-|] (13.045625000000001,-1.58)--(17.958125000000003,-1.58);\fill[berry] (15.501875000000002,-1.58) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.6000,-2.3700) {Warmup $8\times$};
+\draw[berry,thick,|-|] (14.683125,-2.37)--(17.958125000000003,-2.37);\fill[berry] (16.320625,-2.37) circle (2.7pt);
+\node[] at (9.0000,-3.8500) {Pair accuracy minus full document (percentage points, 95\% intervals)};
+\end{tikzpicture}
+\end{document}

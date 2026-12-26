@@ -1,0 +1,86 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,font=\large] at (0.0000,0.9200) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{Task score (points)}};
+\draw[grid] (2.15,.43)--(2.15,-4.4);
+\node[text=muted] at (2.1500,-4.7700) {0};
+\draw[grid] (3.4375,.43)--(3.4375,-4.4);
+\node[text=muted] at (3.4375,-4.7700) {25};
+\draw[grid] (4.725,.43)--(4.725,-4.4);
+\node[text=muted] at (4.7250,-4.7700) {50};
+\draw[grid] (6.012499999999999,.43)--(6.012499999999999,-4.4);
+\node[text=muted] at (6.0125,-4.7700) {75};
+\draw[grid] (7.300000000000001,.43)--(7.300000000000001,-4.4);
+\node[text=muted] at (7.3000,-4.7700) {100};
+\node[anchor=west,inner sep=0pt] at (0.0000,0.0000) {SQuAD};
+\fill[blue] (2.15,0.04600000000000001) rectangle (3.254593101183356,0.29400000000000004);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (3.3196,0.1700) {21.45};
+\fill[berry] (2.15,-0.29400000000000004) rectangle (3.0680819831210457,-0.04600000000000001);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (3.1331,-0.1700) {17.83};
+\node[anchor=west,inner sep=0pt] at (0.0000,-1.0000) {HotpotQA};
+\fill[blue] (2.15,-0.954) rectangle (3.3563345508658005,-0.706);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (3.4213,-0.8300) {23.42};
+\fill[berry] (2.15,-1.294) rectangle (3.5992996651785716,-1.0459999999999998);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (3.6643,-1.1700) {28.14};
+\node[anchor=west,inner sep=0pt] at (0.0000,-2.0000) {Archive};
+\fill[blue] (2.15,-1.9540000000000002) rectangle (2.15,-1.706);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (2.2150,-1.8300) {0.00};
+\fill[berry] (2.15,-2.294) rectangle (5.261458333333334,-2.046);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (5.3265,-2.1700) {60.42};
+\node[anchor=west,inner sep=0pt] at (0.0000,-3.0000) {RULER};
+\fill[blue] (2.15,-2.954) rectangle (2.15,-2.706);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (2.2150,-2.8300) {0.00};
+\fill[berry] (2.15,-3.294) rectangle (7.300000000000001,-3.046);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (7.3650,-3.1700) {100.00};
+\node[anchor=west,inner sep=0pt] at (0.0000,-4.0000) {Edits};
+\fill[blue] (2.15,-3.954) rectangle (2.15,-3.706);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (2.2150,-3.8300) {0.00};
+\fill[berry] (2.15,-4.294) rectangle (2.79375,-4.046);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (2.8588,-4.1700) {12.50};
+\node[anchor=west,inner sep=0pt,font=\large] at (9.5000,0.9200) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{End to end (tokens/s)}};
+\draw[grid] (11.65,.43)--(11.65,-4.4);
+\node[text=muted] at (11.6500,-4.7700) {0};
+\draw[grid] (12.68,.43)--(12.68,-4.4);
+\node[text=muted] at (12.6800,-4.7700) {50};
+\draw[grid] (13.71,.43)--(13.71,-4.4);
+\node[text=muted] at (13.7100,-4.7700) {100};
+\draw[grid] (14.74,.43)--(14.74,-4.4);
+\node[text=muted] at (14.7400,-4.7700) {150};
+\draw[grid] (15.77,.43)--(15.77,-4.4);
+\node[text=muted] at (15.7700,-4.7700) {200};
+\draw[grid] (16.8,.43)--(16.8,-4.4);
+\node[text=muted] at (16.8000,-4.7700) {250};
+\node[anchor=west,inner sep=0pt] at (9.5000,-0.1300) {Natural B1};
+\fill[blue] (11.65,-0.08399999999999999) rectangle (12.799233258032054,0.164);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (12.8642,0.0400) {55.79};
+\fill[berry] (11.65,-0.42400000000000004) rectangle (12.708850858858929,-0.17600000000000005);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (12.7739,-0.3000) {51.40};
+\node[anchor=west,inner sep=0pt] at (9.5000,-1.3600) {Natural B4};
+\fill[blue] (11.65,-1.314) rectangle (15.180488194389946,-1.0659999999999998);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (15.2455,-1.1900) {171.38};
+\fill[berry] (11.65,-1.654) rectangle (15.813193107381114,-1.4059999999999997);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (15.8782,-1.5300) {202.10};
+\node[anchor=west,inner sep=0pt] at (9.5000,-2.5900) {Repeat B1};
+\fill[blue] (11.65,-2.544) rectangle (12.686313377355104,-2.296);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (12.7513,-2.4200) {50.31};
+\fill[berry] (11.65,-2.884) rectangle (12.822855932055251,-2.6359999999999997);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (12.8879,-2.7600) {56.93};
+\node[anchor=west,inner sep=0pt] at (9.5000,-3.8200) {Repeat B4};
+\fill[blue] (11.65,-3.774) rectangle (15.031797227125793,-3.526);
+\node[anchor=west,text=blue,inner sep=0pt,font=\footnotesize] at (15.0968,-3.6500) {164.16};
+\fill[berry] (11.65,-4.114) rectangle (15.395253472196437,-3.8659999999999997);
+\node[anchor=west,text=berry,inner sep=0pt,font=\footnotesize] at (15.4603,-3.9900) {181.81};
+\node[] at (9.0000,-5.4200) {\textcolor{blue}{\textbf{V2}}\qquad\textcolor{berry}{\textbf{V3}}\qquad $8\times$ compression $\cdot$ B4 shares one encoded prompt};
+\end{tikzpicture}
+\end{document}

@@ -35,7 +35,7 @@
 
 ## 重現
 
-僅重畫首頁請執行 `python -m pip install matplotlib && python tools/figures.py`。核心實驗使用 Linux、Python 3.11、CUDA、tmux 與已取得授權的 Llama 3.2-3B base。準備步驟需連網取得評測資料及依賴。
+實驗圖的重建方式見 [LaTeX 圖集](figures/latex/)。核心實驗使用 Linux、Python 3.11、CUDA、tmux 與已取得授權的 Llama 3.2-3B base。準備步驟需連網取得評測資料及依賴。
 
 ```bash
 python -m pip install -r requirements.txt
