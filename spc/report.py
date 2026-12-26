@@ -118,7 +118,7 @@ def esc(x):
 
 
 page = [
-    """<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soft prompt · Llama</title><style>body{max-width:1120px;margin:40px auto;padding:0 20px;font:16px/1.65 system-ui;color:#19364c}small,a{color:#067765}h1{margin:.2em 0}h2{margin-top:2em;border-top:1px solid #ccd8df;padding-top:18px}table{font-size:13px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:6px;text-align:right;border-bottom:1px solid #e4ebef}td:first-child{text-align:left}tr:hover{background:#e1f5ef}img{width:100%}div{overflow:auto;max-height:460px}strong{color:#b44d24}</style><small>SOFT PROMPT COMPRESSION · RESEARCH LOG</small><h1>壓縮後，答案還會隨事實改變嗎？</h1>"""
+    """<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soft prompt · Llama</title><style>body{max-width:1120px;margin:40px auto;padding:0 20px;font:16px/1.65 system-ui;color:#19364c}small,a{color:#067765}h1{margin:.2em 0}h2{margin-top:2em;border-top:1px solid #ccd8df;padding-top:18px}table{font-size:13px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:6px;text-align:right;border-bottom:1px solid #e4ebef}td:first-child{text-align:left}tr:hover{background:#e1f5ef}img{width:100%}div{overflow:auto;max-height:460px}strong{color:#b44d24}</style><small>PairPrompt · RESEARCH LOG</small><h1>壓縮後，答案還會隨事實改變嗎？</h1>"""
 ]
 mode = meta["mode"]
 page.append(

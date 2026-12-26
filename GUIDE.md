@@ -1,11 +1,11 @@
-# Soft Prompt Compression · Llama 3.2-3B
+# PairPrompt · Llama 3.2-3B
 
 本文檔對應 [研究規格](docs/design.md)。依使用者指定，第一模型改為 Llama 3.2-3B base，輸入及輸出寬度由權重讀取為 3,072。保留原規格作歷史對照。第二模型為 Llama 3.2-1B。
 
 ## 第一輪核心實驗
 
 ```bash
-cd ~/projects/Soft-Prompt-Compression
+cd ~/projects/publications/PairPrompt
 ./scripts/launch.sh core
 ```
 

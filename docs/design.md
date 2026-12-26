@@ -1,4 +1,4 @@
-# 保留關鍵事實差異的自適應 Soft Prompt Compression
+# PairPrompt · 保留關鍵事實差異的自適應 Soft Prompt Compression
 
 **Preserving Counterfactual Responses under a Soft Token Budget**  
 研究規格 v2.0　｜　2026-12-25　｜　目標平台 RTX 4080 SUPER 16 GB

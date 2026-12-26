@@ -1,4 +1,6 @@
-# Soft Prompt Compression
+# PairPrompt
+*Adaptive Soft Prompt Compression with Counterfactual Document Pairs*
+
 **用成對文件檢驗壓縮後的模型是否仍能讀出關鍵差異**
 
 如果只改文件中的一個事實，答案也應該跟著改。這個專案把長文件轉成可重用的連續向量前綴，凍結 Llama 3.2-3B，分別檢驗資訊保留、長度預算與推論成本。
