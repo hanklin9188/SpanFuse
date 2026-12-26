@@ -25,6 +25,8 @@ Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · Counterfactual document
 
 ![文件摘要與問題導向的原文區間共享固定槽位](figures/architecture-v4.svg)
 
+圖中用四個 token 的小視窗展示兩種變化。前兩列只換問題，原文選段由 Paris 移到 Rome。後兩列固定問題，只把 gold 改成 green，檢查修改後的詞是否仍可見。右欄標示選段中的證據，模型答對與否另以生成測試判定。 [驗算圖例](tools/check_figure.py)
+
 [在 draw.io 編輯主圖](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FPairPrompt%2Fmain%2Ffigures%2Farchitecture-v4.drawio) · [下載原始圖檔](figures/architecture-v4.drawio) · [SVG](figures/architecture-v4.svg)
 
 舊版選原文時看不到問題。新版將文件摘要和一段連續原文放在同一預算內。長度 8,192 時，各分配 512 槽。摘要只依賴文件，原文區間依問題而變。不同問題需要重新選段，完整前綴不能原封重用。
