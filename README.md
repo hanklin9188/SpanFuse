@@ -21,7 +21,7 @@ Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · Counterfactual document
 
 **檢索能力要分清來源。** RULER 48/48 題採用原文覆蓋路徑，無法據此判定軟提示的貢獻。自然段落插入數字的 Archive 得到 29/48，低於 80% 目標。SQuAD、Archive 和速度保留率未通過 V3 驗收。
 
-## V4 設計｜讓問題決定保留哪一段原文
+## V4 Direct｜每段保留一個摘要，其餘位置給原文
 
 ![文件摘要與問題導向的原文區間共享固定槽位](figures/architecture-v4.svg)
 
@@ -29,7 +29,7 @@ Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · Counterfactual document
 
 [在 draw.io 編輯主圖](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FPairPrompt%2Fmain%2Ffigures%2Farchitecture-v4.drawio) · [下載原始圖檔](figures/architecture-v4.drawio) · [SVG](figures/architecture-v4.svg)
 
-舊版選原文時看不到問題。新版將文件摘要和一段連續原文放在同一預算內。長度 8,192 時，各分配 512 槽。摘要只依賴文件，原文區間依問題而變。不同問題需要重新選段，完整前綴不能原封重用。
+舊版選原文時看不到問題。新版將文件摘要和一段連續原文放在同一預算內。將 8,192 tokens 分為 64 段，每段保留第一個已訓練的摘要 query，剩餘 960 槽交給原文。Cross-attention 只計算會用到的摘要，無需先算完 1,024 個再裁切。摘要只依賴文件，原文區間依問題而變。不同問題需要重新選段，完整前綴不能原封重用。
 
 令 $Q$ 為相異問題 token，$f_D(u)$ 為該 token 在文件中的次數。用滑動視窗找出包含最多稀有問題線索的區間，重複出現只計一次。
 
@@ -37,9 +37,20 @@ $$
 I^*=\arg\max_{|I|=h}\sum_{u\in Q\cap D_I}\log\frac{|D|+1}{f_D(u)+1}
 $$
 
-[選段器](v4/engine.py) 只使用文件與問題。對 [200 筆訓練樣本](evidence/visibility-train.json) 的診斷顯示，保留中段能直接看到 3 筆答案，依問題選段為 20 筆，全部槽位給原文為 62 筆。這項檢查沒有執行答案生成。
+### 原文可見性診斷｜200 筆訓練樣本
 
-因此 V4 同時比較純原文、平均池化、CE 和配對訓練，並新增 Batch 4 獨立文件計時。**V4 正式品質與速度待測。**
+| 方法 | 原文區間包含答案 | 比例 |
+|---|---:|---:|
+| 同長度中段 | 6 | 3% |
+| V4 各半分配 | 20 | 10% |
+| **Direct 每段一個摘要** | **50** | **25%** |
+| 全部槽位保留原文 | 62 | 31% |
+
+[原始計數](evidence/visibility-train.json) · [重算程式](v4/audit.py) · [選段器](v4/engine.py)
+
+選段器只看到文件和問題。表中是選段後檢查答案字串的結果，未執行生成。Direct 較各半分配多保留 30 筆，但仍落後純原文 12 筆。要主張摘要值得保留，還需要確認最終問答能否補回這個差距。
+
+正式腳本對照純原文、平均池化、CE 和配對訓練，並加入 Batch 4 獨立文件計時。**Direct 正式品質與速度待測。**
 
 ## 執行
 

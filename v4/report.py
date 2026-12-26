@@ -15,7 +15,7 @@ def report(out):
     g = "T" in cfg["config"]
     title = (
         ("GESC" if g else "PairPrompt")
-        + " V4"
+        + " V4 • Direct"
         + (" • smoke only" if cfg["quick"] else "")
     )
     rows = [r for f in sorted((out / "jobs").glob("*.json")) for r in read(f)["data"]]
@@ -84,9 +84,9 @@ def report(out):
                         NLL=mean("nll"),
                     )
             summary.append(data)
-            if a == "v4":
+            if a == "direct":
                 continue
-            w = values("v4")
+            w = values("direct")
             ix = sorted(v.keys() & w.keys())
             if not ix:
                 continue
@@ -100,7 +100,7 @@ def report(out):
                     metric=key,
                     ref=a,
                     N=len(ix),
-                    V4_minus_ref=d.mean(),
+                    direct_minus_ref=d.mean(),
                     low95=lo,
                     high95=hi,
                 )
@@ -135,7 +135,7 @@ def report(out):
             bars = ax.barh(
                 [r["arm"] for r in part],
                 [r[metric] for r in part],
-                color=["#00897b" if r["arm"] == "v4" else "#637f9e" for r in part],
+                color=["#00897b" if r["arm"] == "direct" else "#637f9e" for r in part],
             )
             ax.bar_label(bars, fmt="%.3g", padding=3, fontsize=8)
             ax.set_title(k)
@@ -155,6 +155,19 @@ def report(out):
         lambda r: f"{r['workload']} / B{r['batch']}",
         "tps",
     )
+    chart(
+        "Time to first token (ms)",
+        speed,
+        lambda r: f"{r['workload']} / B{r['batch']}",
+        "ttft",
+    )
+    if g:
+        chart(
+            "Decode tokens/s",
+            speed,
+            lambda r: f"{r['workload']} / B{r['batch']}",
+            "decode",
+        )
     table("quality", summary)
     table("paired", paired)
     table("speed", speed)
@@ -188,7 +201,7 @@ def report(out):
                     ]
                 )
 
-            a = seq("quality", "v4", "kl")
+            a = seq("quality", "direct", "kl")
             if len(a) > 1:
                 check("robust KL", robust(a), 0.002, False)
                 check(
@@ -196,7 +209,8 @@ def report(out):
                     100
                     * np.expm1(
                         robust(
-                            seq("quality", "v4", "nll") - seq("quality", "full", "nll")
+                            seq("quality", "direct", "nll")
+                            - seq("quality", "full", "nll")
                         )
                     ),
                     0.5,
@@ -205,7 +219,7 @@ def report(out):
             full = seq("retrieval", "full", "hit")
             if len(full):
                 n = int(full.sum())
-                lost = int((full & ~seq("retrieval", "v4", "hit")).sum())
+                lost = int((full & ~seq("retrieval", "direct", "hit")).sum())
                 check(
                     "lost retrieval upper95",
                     1.0 if lost == n else beta.ppf(0.95, lost + 1, n - lost),
@@ -232,15 +246,15 @@ def report(out):
                         (
                             r["score_pct"]
                             for r in summary
-                            if r["arm"] == "v4" and r["task"] == task
+                            if r["arm"] == "direct" and r["task"] == task
                         ),
                         None,
                     )
                     check(task + " recall (%)", score, 80)
         for x in speed:
-            if x["arm"] != "v4":
+            if x["arm"] != "direct":
                 continue
-            for ref in ["biased", "v3"] if g else ["full", "v3"]:
+            for ref in ["biased", "v3", "v4"] if g else ["full", "v3", "v4"]:
                 baseline = next(
                     (
                         z.get("tps")
@@ -255,9 +269,50 @@ def report(out):
                 check(
                     f"{x['workload']} B{x['batch']} throughput / {ref}",
                     ratio,
-                    0.95 if ref == "v3" else 1,
+                    0.95 if ref in ("v3", "v4") else 1,
                 )
+        if g:
+            for x in speed:
+                if x["arm"] == "direct":
+                    prior = next(
+                        (
+                            z.get("ttft")
+                            for z in speed
+                            if z["arm"] == "v3"
+                            and z["batch"] == x["batch"]
+                            and z["workload"] == x["workload"]
+                        ),
+                        None,
+                    )
+                    check(
+                        f"{x['workload']} B{x['batch']} TTFT / v3",
+                        x["ttft"] / prior if "ttft" in x and prior else None,
+                        1.0,
+                        False,
+                    )
+        else:
+            for a in ("raw", "v4"):
+                for task in ("SQuAD", "HotpotQA"):
+                    delta = next(
+                        (
+                            x["low95"]
+                            for x in paired
+                            if x["task"] == task and x["ref"] == a
+                        ),
+                        None,
+                    )
+                    check(task + " vs " + a + " lower95 (pp)", delta, 0)
         table("checks", checks)
+    if (out / "probe-audit.json").exists():
+        audit = read(out / "probe-audit.json")
+        table(
+            "layer0_probe_mse",
+            [
+                dict(arm=a, fit=f, other_queries=h)
+                for a, f, h in zip(audit["arms"], audit["probes"], audit["heldout"])
+            ],
+        )
+
     if (out / "visibility.json").exists():
         audit = read(out / "visibility.json")
         table(

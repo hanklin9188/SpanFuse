@@ -1,8 +1,9 @@
 {
  "training_rows": 200,
  "visible": {
-  "blind": 3,
+  "blind": 6,
   "v4": 20,
+  "direct": 50,
   "raw": 62
  }
 }

@@ -30,3 +30,9 @@ for i in range(3):
     assert selected == cells[f"phrase{i}-{int(i > 0) * 2}"]
     assert cells[f"evidence{i}"] in selected.split()
     print(i, start, selected)
+from v4.engine import hard_budget
+from spc.routing import uniform
+
+plan = uniform(8192, 128, 8)
+h = hard_budget(plan, "direct")
+assert h == int(cells["hl"].split()[0]) and sum(plan) - h == int(cells["sl"].split()[0])

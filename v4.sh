@@ -20,11 +20,13 @@ if [[ ${2:-} == report ]];then exec "$plot" -m v4.report "$out";fi
 exec 9>"$out/.lock"
 flock -n 9 || { echo "Already running $out"; exit 1; }
 exec > >(tee -a "$out/run.log") 2>&1
+if [[ ${2:-} != prepared ]];then
 CUDA_VISIBLE_DEVICES='' "$py" -m v4.test
 CUDA_VISIBLE_DEVICES='' "$py" -m v4.run prepare
-if [[ -f $root/v4/audit.py ]];then CUDA_VISIBLE_DEVICES="" "$py" -m v4.audit;fi
-"$plot" -c 'import matplotlib,numpy'
+"$plot" -c 'import matplotlib,numpy,scipy'
+CUDA_VISIBLE_DEVICES="" "$py" -m v4.audit
 if [[ ${2:-} == verify ]];then exit;fi
+fi
 echo "Waiting for GPU lock"
 exec 8>"/tmp/gesc-$UID.lock"
 flock 8

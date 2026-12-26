@@ -36,25 +36,59 @@ def interval(ids, query, width):
     return (start + end) // 2 if best else (len(ids) - width) // 2
 
 
+def hard_budget(plan, policy):
+    """Maximize contiguous evidence after reserving one summary per segment."""
+    budget = sum(plan)
+    if policy == "raw":
+        return budget
+    if policy == "v4":
+        return (budget + 1) // 2
+    return max(1, budget - len(plan))
+
+
+def summaries(enc, x, ratio):
+    """The first trained query of each segment. No other cross-attention rows."""
+    from torch.nn import functional as F
+
+    if ratio not in (4, 8):
+        raise ValueError("unsupported compression ratio")
+    n, L = len(x), enc.L
+    b = (n + L - 1) // L
+    ids = t.arange(b * L, device=x.device).view(b, L)
+    mask = ids >= n
+    y = enc.down(F.pad(x.float(), (0, 0, 0, b * L - n)).view(b, L, -1))
+    y = y + 0.05 * (enc.pos(ids % L) + enc.seg(ids // L))
+    for block in enc.blocks:
+        y = block(y, mask)
+    i = int(ratio == 8)
+    q = enc.query[:1] * (1 + enc.scale[i]) + enc.offset[i]
+    z = enc.cross(q.expand(b, -1, -1), y, y, key_padding_mask=mask, need_weights=False)[
+        0
+    ][:, 0]
+    return (F.normalize(enc.out(z).float(), dim=-1) * x.size(1) ** 0.5 * enc.gain).to(
+        x.dtype
+    )
+
+
 def encode(r, enc, ids, ratio, policy, query):
     if policy in ("full", "v3"):
         return previous(r, enc, ids, ratio, "coverage")
     plan = uniform(len(ids), enc.L, ratio)
     budget = sum(plan)
-    hard = budget if policy == "raw" else (budget + 1) // 2
+    hard = hard_budget(plan, policy)
     start = interval(ids, [] if policy == "blind" else query, hard)
     x = r.emb(ids)
     evidence = x[start : start + hard]
     if hard == budget:
         z = evidence
     else:
-        ix = keep(plan, budget - hard)
-        if policy == "pool":
-            # Same span, slot count and locations, without learned summaries.
-            pooled = t.nn.functional.adaptive_avg_pool1d(x.T[None].float(), budget)
-            soft = pooled[0].T.to(x.dtype)
+        if policy == "v4":
+            ix = t.tensor(keep(plan, budget - hard), device=x.device)
+            soft = compress(enc, x, ratio).index_select(0, ix)
+        elif policy == "pool":
+            soft = t.stack([a.float().mean(0) for a in x.split(enc.L)]).to(x.dtype)
         else:
-            soft = compress(enc, x, ratio)
-        z = t.cat([soft.index_select(0, t.tensor(ix, device=x.device)), evidence])
+            soft = summaries(enc, x, ratio)
+        z = t.cat((soft[: budget - hard], evidence))
     assert len(z) == budget
     return z, dict(slots=budget, hard=hard, complete=hard == budget, start=start)

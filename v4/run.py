@@ -29,8 +29,8 @@ def study():
     r.prior = learn(r, schedule)
     pair = network(r, base / "pair.pt")
     ce = network(r, base / "ce.pt")
-    arms = {k: (pair, k) for k in ["v3", "raw", "pool", "blind", "v4"]}
-    arms.update(full=(None, "full"), ce=(ce, "v4"))
+    arms = {k: (pair, k) for k in ["v3", "raw", "pool", "blind", "v4", "direct"]}
+    arms.update(full=(None, "full"), ce=(ce, "direct"))
 
     def evaluate(task, i):
         return [
@@ -49,7 +49,7 @@ def study():
     )
 
     def speed(corpus, b):
-        names = ["full", "v3", "raw", "v4"]
+        names = ["full", "v3", "raw", "v4", "direct"]
         rows = {name: [] for name in names}
         for i in range(-cfg["warmup"], cfg["reps"]):
             text = (
