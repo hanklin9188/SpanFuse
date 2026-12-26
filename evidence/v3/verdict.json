@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "quick": false,
+  "checks": {
+    "SQuAD": false,
+    "HotpotQA": true,
+    "Archive": false,
+    "RULER": true,
+    "Edits": true,
+    "speed": false
+  },
+  "passed": false
+}

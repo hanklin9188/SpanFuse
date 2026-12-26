@@ -1,49 +1,52 @@
 # PairPrompt
-*Adaptive Soft Prompt Compression with Counterfactual Document Pairs*
 
-**用成對文件檢驗壓縮後的模型是否仍能讀出關鍵差異**
+**在固定長度的提示裡，哪些內容需要逐字保留，哪些可以交給學習式摘要？**
 
-如果只改文件中的一個事實，答案也應該跟著改。這個專案把長文件轉成可重用的連續向量前綴，凍結 Llama 3.2-3B，分別檢驗資訊保留、長度預算與推論成本。
+Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · Counterfactual document pairs
 
-[研究設計](docs/design.md) · [核心實驗](configs/core.json) · [執行指南](GUIDE.md) · [結果快照](evidence/summary.csv)
+[實驗數據](evidence/v3/) · [配對差異](evidence/v3/paired.csv) · [驗收結果](evidence/v3/verdict.json) · [研究歷程](HISTORY.md) · [實驗方法](docs/v4.md)
 
-## 先確認模型有沒有使用文件
+## V3 實測｜長文件檢索改善，短問答仍有損失
 
-**初步結果顯示，完整文件只比空白文件多答對 1.875 個百分點。** 這限制了目前測試區分壓縮方法的能力。此版收錄 seed 17 的讀者對照與開發集基線，Pair 訓練、預算分配和推論收益仍待驗證。
+![相同預算下 V2 與 V3 的五項任務和四種吞吐情境](figures/measured-v3.svg)
 
-![兩組對照相對完整文件的成對答對率與信賴區間](figures/results.png)
+在自然文本上將 **8,192 個位置縮至 1,024**。Batch 4 共用一次文件編碼，輸出 128 tokens，暖身 2 次、正式 5 次取中位數。此數字描述相同提示的批次計時，獨立請求另測。
 
-圖中每個點代表相對完整文件的成對答對率差，橫線是以文件組為單位重抽樣的 95% 信賴區間。兩欄來自不同樣本，採用不同橫軸範圍。每一對都要兩題同時正確才計分。
+| 自然文本 | 完整輸入 | V2 | V3 | V3 / 完整輸入 |
+|---|---:|---:|---:|---:|
+| Batch 1 | 36.77 | **55.79** | 51.40 | 1.40× |
+| Batch 4 | 75.18 | 171.38 | **202.10** | **2.69×** |
 
-| P1 合成文件對照 · 80 組 | 成對答對率 | 與完整文件相差 | 95% 區間，百分點 |
-|---|---:|---:|---:|
-| 完整文件 | 18.750% | — | — |
-| 空白文件 | 16.875% | −1.875 | [−3.750, 0.000] |
-| 錯置文件 | 18.125% | −0.625 | [−1.875, 0.000] |
-| 保留首尾 4× | 18.125% | −0.625 | [−2.500, 1.250] |
-| 保留首尾 8× | 18.125% | −0.625 | [−3.125, 1.875] |
+單位為端到端輸出 tok/s。V3 的 HotpotQA F1 由 23.42 提升至 28.14，SQuAD 卻從 21.45 降至 17.83。完整輸入分別為 44.40 和 53.14。
 
-完整文件下，答案應改變時的正確切換率只有 **1.56%**，答案應維持時的一致率為 **98.96%**。模型可能一直給出相同答案，仍能得到很高的一致率。這也是研究同時檢查兩類題目的原因。開發集另有 40 組，8× Pooling 和 Warmup 均為 15.00%，完整文件為 16.25%。這些差距不足以證明等效或優越。[分層數據](evidence/strata.csv)
+**檢索能力要分清來源。** RULER 48/48 題採用原文覆蓋路徑，無法據此判定軟提示的貢獻。自然段落插入數字的 Archive 得到 29/48，低於 80% 目標。SQuAD、Archive 和速度保留率未通過 V3 驗收。
 
-## 如何壓縮與驗證
+## V4 設計｜讓問題決定保留哪一段原文
 
-![成對資料、分段編碼、配置預算與凍結讀者](figures/architecture.svg)
+![文件摘要與問題導向的原文區間共享固定槽位](figures/architecture-v4.svg)
 
-- **表示學習**　將文件切成 128-token 片段，編碼為 soft slots 供凍結模型讀取。以單端訓練 B3、成對訓練 Pair 和錯配對照分離訓練目標的影響。[編碼器](spc/model.py) · [訓練](spc/train.py)
-- **預算配置**　比較均分與動態規劃。讓不同片段取得不同數量的槽位，檢驗預測品質損失能否比 NLL 更準確地分配預算。[配置](spc/routing.py)
-- **系統驗證**　分開計算首次建立、重用 soft prefix 和重用原文 KV 的成本。4×、8× 指文件壓縮目標，加入問題及格式 token 後，實際上下文縮減倍數會降低。[系統實驗](spc/systems.py)
+[在 draw.io 編輯主圖](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FPairPrompt%2Fmain%2Ffigures%2Farchitecture-v4.drawio) · [下載原始圖檔](figures/architecture-v4.drawio) · [SVG](figures/architecture-v4.svg)
 
-## 重現
+舊版選原文時看不到問題。新版將文件摘要和一段連續原文放在同一預算內。長度 8,192 時，各分配 512 槽。摘要只依賴文件，原文區間依問題而變。不同問題需要重新選段，完整前綴不能原封重用。
 
-僅重畫首頁請執行 `python -m pip install matplotlib && python tools/figures.py`。核心實驗使用 Linux、Python 3.11、CUDA、tmux 與已取得授權的 Llama 3.2-3B base。準備步驟需連網取得評測資料及依賴。
+令 $Q$ 為相異問題 token，$f_D(u)$ 為該 token 在文件中的次數。用滑動視窗找出包含最多稀有問題線索的區間，重複出現只計一次。
+
+$$
+I^*=\arg\max_{|I|=h}\sum_{u\in Q\cap D_I}\log\frac{|D|+1}{f_D(u)+1}
+$$
+
+[選段器](v4/engine.py) 只使用文件與問題。對 [200 筆訓練樣本](evidence/visibility-train.json) 的診斷顯示，保留中段能直接看到 3 筆答案，依問題選段為 20 筆，全部槽位給原文為 62 筆。這項檢查沒有執行答案生成。
+
+因此 V4 同時比較純原文、平均池化、CE 和配對訓練，並新增 Batch 4 獨立文件計時。**V4 正式品質與速度待測。**
+
+## 執行
+
+依 [實驗方法](docs/v4.md) 準備資料與 encoder checkpoint。重畫 V3 圖表只需已提交的 CSV。
 
 ```bash
-python -m pip install -r requirements.txt
-export PY="$(command -v python)" PLOT_PY="$(command -v python)"
-mkdir -p models
-ln -s /absolute/path/to/Llama-3.2-3B models/Llama-3.2-3B
-./run.sh prepare
-./scripts/launch.sh core
+python tools/paper.py
+./v4.sh full verify
+./v4.sh full
 ```
 
-核心報表為 `results/core/index.html`，日誌在 `results/core/run.log`。首頁採用固定快照，重新訓練的結果留在本機。若需多種子、完整 MANTA 訓練和其他對照，先閱讀 [完整實驗範圍與資源需求](GUIDE.md)。跨專案消融需將 [GESC](https://github.com/hanklin9188/GESC) 和 [URTC](https://github.com/hanklin9188/URTC) 放在同一父目錄。
+完整報告位於 `results/v4/full/index.html`。需要和 [GESC](https://github.com/hanklin9188/GESC) 連跑時，可在 GESC 目錄執行 `./both-v4.sh full`。
