@@ -1,0 +1,62 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.0000) {Full document};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.7600) {V3};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-1.5200) {Raw};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-2.2800) {V4};
+\fill[tint] (0,-3.4048) rectangle (18.4,-2.6752000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (0.0300,-3.0400) {\textbf{Direct}};
+\node[anchor=west,inner sep=0pt,font=\large] at (3.8700,0.7600) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{End to end (tokens/s)}};
+\draw[grid,line width=.45pt] (3.87,.28) -- (3.87,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (3.8700,-3.7280) {0};
+\draw[grid,line width=.45pt] (5.265000000000001,.28) -- (5.265000000000001,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (5.2650,-3.7280) {50};
+\draw[grid,line width=.45pt] (6.66,.28) -- (6.66,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (6.6600,-3.7280) {100};
+\draw[grid,line width=.45pt] (8.055,.28) -- (8.055,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (8.0550,-3.7280) {150};
+\draw[grid,line width=.45pt] (9.45,.28) -- (9.45,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (9.4500,-3.7280) {200};
+\fill[slate] (3.87,-0.155) rectangle (5.948126045674734,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (6.0681,-0.0000) {74.48};
+\fill[slate] (3.87,-0.915) rectangle (8.736741045979556,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (8.8567,-0.7600) {174.44};
+\fill[blue] (3.87,-1.675) rectangle (8.79026730394165,-1.365);
+\node[anchor=west,inner sep=0pt,text=ink] at (8.9103,-1.5200) {176.35};
+\fill[blue] (3.87,-2.435) rectangle (9.124125061696876,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (9.2441,-2.2800) {188.32};
+\fill[berry] (3.87,-3.195) rectangle (9.03397788116055,-2.8850000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (9.1540,-3.0400) {\textbf{185.09}};
+\node[anchor=west,inner sep=0pt,font=\large] at (11.2700,0.7600) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{First token (ms)}};
+\draw[grid,line width=.45pt] (11.27,.28) -- (11.27,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (11.2700,-3.7280) {0};
+\draw[grid,line width=.45pt] (13.129999999999999,.28) -- (13.129999999999999,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (13.1300,-3.7280) {1000};
+\draw[grid,line width=.45pt] (14.989999999999998,.28) -- (14.989999999999998,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (14.9900,-3.7280) {2000};
+\draw[grid,line width=.45pt] (16.85,.28) -- (16.85,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (16.8500,-3.7280) {3000};
+\fill[slate] (11.27,-0.155) rectangle (16.744071007904132,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (16.8641,-0.0000) {2943};
+\fill[slate] (11.27,-0.915) rectangle (12.004866380737512,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (12.1249,-0.7600) {395};
+\fill[blue] (11.27,-1.675) rectangle (11.9813463924604,-1.365);
+\node[anchor=west,inner sep=0pt,text=ink] at (12.1013,-1.5200) {382};
+\fill[blue] (11.27,-2.435) rectangle (12.010261574845645,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (12.1303,-2.2800) {398};
+\fill[berry] (11.27,-3.195) rectangle (12.004914484081674,-2.8850000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (12.1249,-3.0400) {\textbf{395}};
+\end{tikzpicture}
+\end{document}

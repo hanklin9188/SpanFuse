@@ -130,7 +130,96 @@ def forest(x, key, title, records, ticks):
     return out
 
 
+def v4():
+    arms = ["full", "v3", "raw", "v4", "direct"]
+    names = ["Full document", "V3", "Raw", "V4", "Direct"]
+    colors = ["slate", "slate", "blue", "blue", "berry"]
+
+    def speed(metric, w="independent", b=4):
+        return [value("v4/speed", metric, workload=w, batch=b, arm=a) for a in arms]
+
+    yield (
+        "v4-speed",
+        bars(
+            names,
+            colors,
+            [
+                ("End to end (tokens/s)", 200, [0, 50, 100, 150, 200], speed("tps"), 2),
+                ("First token (ms)", 3000, [0, 1000, 2000, 3000], speed("ttft"), 0),
+            ],
+        ),
+    )
+    yield (
+        "v4-repeat",
+        bars(
+            names,
+            colors,
+            [
+                (
+                    "Repeat B1 (tokens/s)",
+                    65,
+                    [0, 15, 30, 45, 60],
+                    speed("tps", "repeat", 1),
+                    2,
+                ),
+                (
+                    "Repeat B4 (tokens/s)",
+                    210,
+                    [0, 50, 100, 150, 200],
+                    speed("tps", "repeat"),
+                    2,
+                ),
+            ],
+        ),
+    )
+    arms = ["full", "v3", "pool", "raw", "ce", "v4", "direct"]
+    names = ["Full document", "V3", "Mean pooling", "Raw", "CE", "V4", "Direct"]
+    colors = ["slate", "slate", "muted", "blue", "blue", "blue", "berry"]
+    yield (
+        "v4-quality",
+        bars(
+            names,
+            colors,
+            [
+                (
+                    task + " (F1)",
+                    55,
+                    [0, 10, 20, 30, 40, 50],
+                    [value("v4/quality", "score_pct", task=task, arm=a) for a in arms],
+                    2,
+                )
+                for task in ["SQuAD", "HotpotQA"]
+            ],
+        ),
+    )
+    out = ""
+    for i, task in enumerate(["SQuAD", "HotpotQA"]):
+        records = []
+        for a, label in zip(arms[:-1], names[:-1], strict=True):
+            records.append(
+                (
+                    label,
+                    "berry" if a in ("raw", "v4") else "blue",
+                    *[
+                        value("v4/paired", k, task=task, ref=a)
+                        for k in ["direct_minus_ref", "low95", "high95"]
+                    ],
+                )
+            )
+        out += forest(9.5 * i, "ab"[i], task, records, [-25, -10, 0, 10, 20, 35])
+    yield (
+        "v4-deltas",
+        out
+        + node(
+            9,
+            -5.47,
+            r"Direct minus control $\cdot$ F1 points $\cdot$ paired 95\% intervals $\cdot$ higher is better",
+        ),
+    )
+
+
 def figures():
+    yield from v4()
     body = ""
     for j, labels in enumerate(
         [

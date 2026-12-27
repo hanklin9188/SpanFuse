@@ -1,0 +1,67 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,font=\large] at (0.0000,0.9000) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{SQuAD}};
+\draw[grid] (3.2,.35)--(3.2,-4.34);
+\node[text=muted] at (3.2000,-4.6600) {$-25$};
+\draw[grid] (4.51,.35)--(4.51,-4.34);
+\node[text=muted] at (4.5100,-4.6600) {$-10$};
+\draw[muted,dashed] (5.383333333333333,.35)--(5.383333333333333,-4.34);
+\node[text=muted] at (5.3833,-4.6600) {$0$};
+\draw[grid] (6.256666666666667,.35)--(6.256666666666667,-4.34);
+\node[text=muted] at (6.2567,-4.6600) {$10$};
+\draw[grid] (7.130000000000001,.35)--(7.130000000000001,-4.34);
+\node[text=muted] at (7.1300,-4.6600) {$20$};
+\draw[grid] (8.440000000000001,.35)--(8.440000000000001,-4.34);
+\node[text=muted] at (8.4400,-4.6600) {$35$};
+\node[anchor=west,inner sep=0pt] at (0.0000,0.0000) {Full document};
+\draw[blue,thick,|-|] (3.532498734752057,0.0)--(5.095293660371499,0.0);\fill[blue] (4.293351003779792,0.0) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-0.7900) {V3};
+\draw[blue,thick,|-|] (6.696700294384058,-0.79)--(8.096426891515037,-0.79);\fill[blue] (7.400139797174445,-0.79) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-1.5800) {Mean pooling};
+\draw[blue,thick,|-|] (5.699672773718952,-1.58)--(6.796047384534296,-1.58);\fill[blue] (6.2267729422961775,-1.58) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-2.3700) {Raw};
+\draw[berry,thick,|-|] (5.480138583432279,-2.37)--(6.487283813189665,-2.37);\fill[berry] (5.971720614314737,-2.37) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-3.1600) {CE};
+\draw[blue,thick,|-|] (5.258656185300207,-3.16)--(5.862321859903382,-3.16);\fill[blue] (5.548467693236715,-3.16) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (0.0000,-3.9500) {V4};
+\draw[berry,thick,|-|] (5.77709203941439,-3.95)--(6.7775920360681745,-3.95);\fill[berry] (6.270031459331731,-3.95) circle (2.7pt);
+\node[anchor=west,inner sep=0pt,font=\large] at (9.5000,0.9000) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{HotpotQA}};
+\draw[grid] (12.7,.35)--(12.7,-4.34);
+\node[text=muted] at (12.7000,-4.6600) {$-25$};
+\draw[grid] (14.01,.35)--(14.01,-4.34);
+\node[text=muted] at (14.0100,-4.6600) {$-10$};
+\draw[muted,dashed] (14.883333333333333,.35)--(14.883333333333333,-4.34);
+\node[text=muted] at (14.8833,-4.6600) {$0$};
+\draw[grid] (15.756666666666666,.35)--(15.756666666666666,-4.34);
+\node[text=muted] at (15.7567,-4.6600) {$10$};
+\draw[grid] (16.63,.35)--(16.63,-4.34);
+\node[text=muted] at (16.6300,-4.6600) {$20$};
+\draw[grid] (17.939999999999998,.35)--(17.939999999999998,-4.34);
+\node[text=muted] at (17.9400,-4.6600) {$35$};
+\node[anchor=west,inner sep=0pt] at (9.5000,0.0000) {Full document};
+\draw[blue,thick,|-|] (14.265564869023677,0.0)--(16.40368105079618,0.0);\fill[blue] (15.358882453478062,0.0) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.5000,-0.7900) {V3};
+\draw[blue,thick,|-|] (15.773649346728151,-0.79)--(17.876020612765856,-0.79);\fill[blue] (16.80957382442437,-0.79) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.5000,-1.5800) {Mean pooling};
+\draw[blue,thick,|-|] (15.205272562957166,-1.58)--(16.831576052620395,-1.58);\fill[blue] (15.997224929900227,-1.58) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.5000,-2.3700) {Raw};
+\draw[berry,thick,|-|] (14.691537169566702,-2.37)--(16.544575755326832,-2.37);\fill[berry] (15.63216723025109,-2.37) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.5000,-3.1600) {CE};
+\draw[blue,thick,|-|] (14.883333333333333,-3.16)--(15.574722222222222,-3.16);\fill[blue] (15.174444444444443,-3.16) circle (2.7pt);
+\node[anchor=west,inner sep=0pt] at (9.5000,-3.9500) {V4};
+\draw[berry,thick,|-|] (14.849713164251208,-3.95)--(16.635537439613525,-3.95);\fill[berry] (15.736692330917874,-3.95) circle (2.7pt);
+\node[] at (9.0000,-5.4700) {Direct minus control $\cdot$ F1 points $\cdot$ paired 95\% intervals $\cdot$ higher is better};
+\end{tikzpicture}
+\end{document}

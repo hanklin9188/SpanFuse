@@ -1,0 +1,64 @@
+% Generated from evidence/*.csv by tools/paper.py. No external data needed.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{172B45}
+\definecolor{muted}{HTML}{52677E}
+\definecolor{grid}{HTML}{DEE5EE}
+\definecolor{blue}{HTML}{64428F}
+\definecolor{berry}{HTML}{A65317}
+\definecolor{ochre}{HTML}{AA5912}
+\definecolor{slate}{HTML}{9987B1}
+\definecolor{tint}{HTML}{FDEDDD}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.0000) {Full document};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-0.7600) {V3};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-1.5200) {Raw};
+\node[anchor=west,inner sep=0pt,text=ink] at (0.0300,-2.2800) {V4};
+\fill[tint] (0,-3.4048) rectangle (18.4,-2.6752000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (0.0300,-3.0400) {\textbf{Direct}};
+\node[anchor=west,inner sep=0pt,font=\large] at (3.8700,0.7600) {\textcolor{berry}{\textbf{(a)}}\quad\textbf{Repeat B1 (tokens/s)}};
+\draw[grid,line width=.45pt] (3.87,.28) -- (3.87,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (3.8700,-3.7280) {0};
+\draw[grid,line width=.45pt] (5.157692307692308,.28) -- (5.157692307692308,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (5.1577,-3.7280) {15};
+\draw[grid,line width=.45pt] (6.445384615384615,.28) -- (6.445384615384615,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (6.4454,-3.7280) {30};
+\draw[grid,line width=.45pt] (7.733076923076923,.28) -- (7.733076923076923,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (7.7331,-3.7280) {45};
+\draw[grid,line width=.45pt] (9.02076923076923,.28) -- (9.02076923076923,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (9.0208,-3.7280) {60};
+\fill[slate] (3.87,-0.155) rectangle (6.8556020631468195,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (6.9756,-0.0000) {34.78};
+\fill[slate] (3.87,-0.915) rectangle (9.212857656134164,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (9.3329,-0.7600) {62.24};
+\fill[blue] (3.87,-1.675) rectangle (8.058442538795504,-1.365);
+\node[anchor=west,inner sep=0pt,text=ink] at (8.1784,-1.5200) {48.79};
+\fill[blue] (3.87,-2.435) rectangle (8.942084011845598,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (9.0621,-2.2800) {59.08};
+\fill[berry] (3.87,-3.195) rectangle (8.11606875001457,-2.8850000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (8.2361,-3.0400) {\textbf{49.46}};
+\node[anchor=west,inner sep=0pt,font=\large] at (11.2700,0.7600) {\textcolor{berry}{\textbf{(b)}}\quad\textbf{Repeat B4 (tokens/s)}};
+\draw[grid,line width=.45pt] (11.27,.28) -- (11.27,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (11.2700,-3.7280) {0};
+\draw[grid,line width=.45pt] (12.598571428571429,.28) -- (12.598571428571429,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (12.5986,-3.7280) {50};
+\draw[grid,line width=.45pt] (13.927142857142856,.28) -- (13.927142857142856,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (13.9271,-3.7280) {100};
+\draw[grid,line width=.45pt] (15.255714285714285,.28) -- (15.255714285714285,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (15.2557,-3.7280) {150};
+\draw[grid,line width=.45pt] (16.584285714285713,.28) -- (16.584285714285713,-3.4579999999999997);
+\node[text=muted,font=\footnotesize] at (16.5843,-3.7280) {200};
+\fill[slate] (11.27,-0.155) rectangle (13.246306930356324,0.155);
+\node[anchor=west,inner sep=0pt,text=ink] at (13.3663,-0.0000) {74.38};
+\fill[slate] (11.27,-0.915) rectangle (16.40625940987229,-0.605);
+\node[anchor=west,inner sep=0pt,text=ink] at (16.5263,-0.7600) {193.30};
+\fill[blue] (11.27,-1.675) rectangle (15.340051106451202,-1.365);
+\node[anchor=west,inner sep=0pt,text=ink] at (15.4601,-1.5200) {153.17};
+\fill[blue] (11.27,-2.435) rectangle (15.823721125426323,-2.1250000000000004);
+\node[anchor=west,inner sep=0pt,text=ink] at (15.9437,-2.2800) {171.38};
+\fill[berry] (11.27,-3.195) rectangle (16.624508175176146,-2.8850000000000002);
+\node[anchor=west,inner sep=0pt,text=berry] at (16.7445,-3.0400) {\textbf{201.51}};
+\end{tikzpicture}
+\end{document}

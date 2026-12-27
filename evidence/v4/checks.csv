@@ -1,0 +1,27 @@
+metric,value,rule,passed
+SQuAD vs V3 lower95 (pp),15.038552989130435,>=-2,True
+HotpotQA vs V3 lower95 (pp),10.19445816864295,>=-2,True
+Edits vs V3 lower95 (pp),-12.5,>=0,False
+Archive vs V3 lower95 (pp),27.031250000000018,>=0,True
+Archive recall (%),100.0,>=80,True
+RULER vs V3 lower95 (pp),0.0,>=0,True
+RULER recall (%),100.0,>=80,True
+independent B4 throughput / full,2.4849204368081965,>=1,True
+independent B4 throughput / v3,1.061075128586622,>=0.95,True
+independent B4 throughput / v4,0.982842589493442,>=0.95,True
+natural B1 throughput / full,1.4589493585600541,>=1,True
+natural B1 throughput / v3,1.0388755704497605,>=0.95,True
+natural B1 throughput / v4,1.3050316279327006,>=0.95,True
+natural B4 throughput / full,2.4810042380053563,>=1,True
+natural B4 throughput / v3,1.1567265482376468,>=0.95,True
+natural B4 throughput / v4,1.0537457866892037,>=0.95,True
+repeat B1 throughput / full,1.4221817443210165,>=1,True
+repeat B1 throughput / v3,0.7947186736557795,>=0.95,False
+repeat B1 throughput / v4,0.8371447988830801,>=0.95,False
+repeat B4 throughput / full,2.7093505026624274,>=1,True
+repeat B4 throughput / v3,1.0424917722972407,>=0.95,True
+repeat B4 throughput / v4,1.1758533356991314,>=0.95,True
+SQuAD vs raw lower95 (pp),1.1084570622016618,>=0,True
+HotpotQA vs raw lower95 (pp),-2.1961392797705717,>=0,False
+SQuAD vs v4 lower95 (pp),4.508687474210571,>=0,True
+HotpotQA vs v4 lower95 (pp),-0.38496376811594146,>=0,False
