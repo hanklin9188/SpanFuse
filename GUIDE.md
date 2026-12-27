@@ -1,11 +1,11 @@
-# PairPrompt · Llama 3.2-3B
+# SpanFuse · Llama 3.2-3B
 
 本文檔對應 [研究規格](docs/design.md)。依使用者指定，第一模型改為 Llama 3.2-3B base，輸入及輸出寬度由權重讀取為 3,072。保留原規格作歷史對照。第二模型為 Llama 3.2-1B。
 
 ## 第一輪核心實驗
 
 ```bash
-cd ~/projects/publications/PairPrompt
+cd ~/projects/publications/SpanFuse
 ./scripts/launch.sh core
 ```
 
@@ -13,9 +13,9 @@ cd ~/projects/publications/PairPrompt
 
 核心設定在 configs/core.json，使用 seed 17、固定 β = 1、4× 和 8× 壓縮，保留單端與錯配消融、幾何分析、81 種分配枚舉和風險校準。SQuAD 和 HotpotQA 各取 64 個測試樣本，論文對照包括共用壓縮器的 MANTA 配置器與 FlexComp 方法重實作。E7 比較 B1、B4，輸出 128 個 token，暖機 2 次、正式 5 次，記錄使用 1 與 4 次的時間。這輪用於篩選假設。
 
-`core` 不執行完整 MANTA 訓練、完整長文題庫、GESC 聯合後端矩陣和 1B 遷移。可重下相同指令續跑。完整版保留 `./scripts/launch.sh all` 及獨立的 results/all 路徑。
+`core` 不執行完整 MANTA 訓練、完整長文題庫、KVQuota 聯合後端矩陣和 1B 遷移。可重下相同指令續跑。完整版保留 `./scripts/launch.sh all` 及獨立的 results/all 路徑。
 
-下列指令擇一即可。程式使用 nanovllm 環境和 base 繪圖環境，不需要手動切 Conda。已有 URTC 或 GESC 任務時，GPU 指令等待現有檔案鎖釋放。重跑同一指令從同一輸出目錄續跑。自訂位置請設定 `SPC_OUT`，其他專案的 `OUT` 不會影響此處。版本指紋改變請指定新的 SPC_OUT 路徑。
+下列指令擇一即可。程式使用 nanovllm 環境和 base 繪圖環境，不需要手動切 Conda。已有 URTC 或 KVQuota 任務時，GPU 指令等待現有檔案鎖釋放。重跑同一指令從同一輸出目錄續跑。自訂位置請設定 `SPC_OUT`，其他專案的 `OUT` 不會影響此處。版本指紋改變請指定新的 SPC_OUT 路徑。
 
 | 指令 | 工作 |
 |---|---|
@@ -40,12 +40,12 @@ cd ~/projects/publications/PairPrompt
 - **P0–P2** 核對原始輸入、輸入嵌入、梯度重算與配額。正式設定採 2,000 個訓練群組、300 dev、500 隔離 pilot，每組兩題。凍結 BF16 reader，Transformer 寬 256，段長 128，64 個巢狀槽。beta 搜尋只用 dev。主比較使用 B3 對照，同一份成對資料與配額，beta 為零。
 - **E1–E3** 固定題集的差分譜、隨機基底、隱表示 PCA，主要預算 4× 和 8×，壓力測到 64×。另測無上下文、換文件、截斷、pooling、只用原文、僅差分加答案 CE、反向配對、放大及正規化梯度。測試集只用來評估。
 - **E4–E6** 更長文件訓練和 4K、8K 外推。固定 encoder，將真實問題組損失回歸至段落代價表，非單調背包 DP 在精確可達容量求解。候選曲線使用 CPU，單預算採張量 DP，E7 的配置代價與 DP 在 GPU 上執行。小問題枚舉 81 種分配，另測數字密度、能量和 PCA 代理。共同界、直接界、翻轉、連續失真分別校準。校準群組 500，風險水準 5% / 10%，預設容忍值 0.1，無可行解時讀取全文。獨立路由不引用固定配額的覆蓋保證。校準只適用相同分布、相同 reader 和閱讀協議。自由生成不享有候選判讀保證。
-- **E7** 首次建置、記憶重用、原文或 soft prefix KV 重用。4K、8K、16K，B1/B4，固定 32、128、512 個輸出，重用 1、4、16 次，10 次暖機、30 次穩態。B4 是同一文件的四條讀取，不能解讀為四份獨立文件的壓縮吞吐。此矩陣很大，尚無實測總工時。另用相鄰專案的 Llama 後端測 soft、權重量化和 GESC 的八組開關，各有 eager 及 graph。若有 choice-1.json 則取其方案，否則採 FP8-INT8 MLP 和 4× sink4。此組只測單一提示對的系統成本及首 token 命中，不能替代全品質評估。OOM 保留記錄。
+- **E7** 首次建置、記憶重用、原文或 soft prefix KV 重用。4K、8K、16K，B1/B4，固定 32、128、512 個輸出，重用 1、4、16 次，10 次暖機、30 次穩態。B4 是同一文件的四條讀取，不能解讀為四份獨立文件的壓縮吞吐。此矩陣很大，尚無實測總工時。另用相鄰專案的 Llama 後端測 soft、權重量化和 KVQuota 的八組開關，各有 eager 及 graph。若有 choice-1.json 則取其方案，否則採 FP8-INT8 MLP 和 4× sink4。此組只測單一提示對的系統成本及首 token 命中，不能替代全品質評估。OOM 保留記錄。
 - **E8** 切換 1B。隱藏維度不匹配時直接轉移標記為不相容，另做投影適配與全部 encoder 參數微調。
 
 ## 資料和依賴
 
-預設使用本機 Hugging Face Llama 快照。環境路徑可用 PY、PLOT_PY 更改。實際模型路徑在 configs。使用 Python 3.11 以上，GPU 分支需要已安裝的 CUDA 版 PyTorch。系統延伸依賴同層的 GESC 和 URTC，缺少時會記錄缺失。
+預設使用本機 Hugging Face Llama 快照。環境路徑可用 PY、PLOT_PY 更改。實際模型路徑在 configs。使用 Python 3.11 以上，GPU 分支需要已安裝的 CUDA 版 PyTorch。系統延伸依賴同層的 KVQuota 和 URTC，缺少時會記錄缺失。
 
 自然問答採 [SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/)（Rajpurkar et al.，CC BY-SA 4.0）。腳本以 SHA-256 核對原始檔，依文章分組，每段取第一題，去除重複段落，針對有標籤的官方 dev 分為 pilot 和 test。衍生檔沿用相同授權。使用本機資料時可依 data/qa.jsonl 欄位提供額外已核實版本和授權的自然問答。
 正式矩陣另含 1,050 題。前 200 筆 [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa) distractor 驗證集、[LongBench](https://huggingface.co/datasets/THUDM/LongBench) 的 Qasper、2WikiMQA、MultiFieldQA-en 共 550 筆，和 [RULER](https://github.com/NVIDIA/RULER) 的 niah_single_1 noise 4K、8K、16K 各 100 筆。使用相同 reader 提示和正規化 EM、F1，RULER 另列目標字串召回率。資料子集及提示與官方全榜不同。輸入超過 256 段或模型上限會標記 length_limit，CUDA 記憶體不足標記 OOM。請同時看有效樣本數與失敗表。

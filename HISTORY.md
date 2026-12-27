@@ -1,4 +1,4 @@
-# PairPrompt
+# SpanFuse
 *Adaptive Soft Prompt Compression with Counterfactual Document Pairs*
 
 **用成對文件檢驗壓縮後的模型是否仍能讀出關鍵差異**
@@ -46,4 +46,4 @@ ln -s /absolute/path/to/Llama-3.2-3B models/Llama-3.2-3B
 ./scripts/launch.sh core
 ```
 
-核心報表為 `results/core/index.html`，日誌在 `results/core/run.log`。首頁採用固定快照，重新訓練的結果留在本機。若需多種子、完整 MANTA 訓練和其他對照，先閱讀 [完整實驗範圍與資源需求](GUIDE.md)。跨專案消融需將 [GESC](https://github.com/hanklin9188/GESC) 和 [URTC](https://github.com/hanklin9188/URTC) 放在同一父目錄。
+核心報表為 `results/core/index.html`，日誌在 `results/core/run.log`。首頁採用固定快照，重新訓練的結果留在本機。若需多種子、完整 MANTA 訓練和其他對照，先閱讀 [完整實驗範圍與資源需求](GUIDE.md)。跨專案消融需將 [KVQuota](https://github.com/hanklin9188/KVQuota) 和 [URTC](https://github.com/hanklin9188/URTC) 放在同一父目錄。

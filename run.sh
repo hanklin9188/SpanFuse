@@ -40,7 +40,7 @@ if [[ $m != ask && ( ! -s data/bench.jsonl || ! -f data/vendor/manta/model/elast
 fi
 if [[ $m == all ]]; then bash scripts/papers.sh prepare "$out"; fi
 if [[ $m != check ]]; then
-  for lock in ../GESC/results/joint/pipeline.lock ../URTC/artifacts/.llama-suite.lock "/tmp/gesc-$UID.lock"; do
+  for lock in ../KVQuota/results/joint/pipeline.lock ../GESC/results/joint/pipeline.lock ../URTC/artifacts/.llama-suite.lock "/tmp/gesc-$UID.lock"; do
     if [[ -d $(dirname "$lock") ]]; then
       exec {fd}>"$lock"
       echo "Waiting for $lock"

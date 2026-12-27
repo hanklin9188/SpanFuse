@@ -46,15 +46,15 @@ class ResearchChecks(unittest.TestCase):
     def test_graph_warmup(self):
         root = Path.cwd().parent
         kv = root / "URTC"
-        if not (root / "GESC/joint/backend.py").exists() or not kv.is_dir():
+        if not (root / "KVQuota/joint/backend.py").exists() or not kv.is_dir():
             self.skipTest("sibling checkout missing")
         os.environ.setdefault("OUT", str(kv / "artifacts/phase2-full"))
         sys.path[:0] = list(
             map(
                 str,
                 [
-                    root / "GESC/v2",
-                    root / "GESC",
+                    root / "KVQuota/v2",
+                    root / "KVQuota",
                     kv / "experiments/transformer_pareto",
                     kv / "experiments/recoverable_kv",
                     kv,

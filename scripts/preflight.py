@@ -41,7 +41,7 @@ print(
 )
 print("Free disk GiB", shutil.disk_usage(".").free // 2**30)
 for file in [
-    "../GESC/joint/backend.py",
+    "../KVQuota/joint/backend.py",
     "../URTC/experiments/transformer_pareto/phase2/precision.py",
 ]:
     print(file, Path(file).exists())

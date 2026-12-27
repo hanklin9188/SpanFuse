@@ -1,12 +1,14 @@
-# PairPrompt
+# SpanFuse
 
-**在有限的上下文裡，哪些內容必須逐字保留？** PairPrompt 讓凍結的語言模型同時讀到少量學習式摘要和一段與問題相關的原文。摘要提供全篇線索，原文保留名稱、數字與可被改寫的事實。
+<sub>原名 PairPrompt</sub>
+
+**在有限的上下文裡，哪些內容必須逐字保留？** SpanFuse 讓凍結的語言模型同時讀到少量學習式摘要和一段與問題相關的原文。摘要提供全篇線索，原文保留名稱、數字與可被改寫的事實。
 
 Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · 8,192 → 1,024 document slots
 
 ![同一份文件的摘要與問題導向原文共享預算，下方展示分散證據與摘要回收的待測方案](figures/main.svg)
 
-[編輯 draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FPairPrompt%2Fmain%2Ffigures%2Fmain.drawio) · [向量 PDF](figures/main.pdf) · [LaTeX 圖集](figures/latex/) · [V4 數據](evidence/v4/) · [V5 推導與實驗](docs/v5.md)
+[編輯 draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FSpanFuse%2Fmain%2Ffigures%2Fmain.drawio) · [向量 PDF](figures/main.pdf) · [LaTeX 圖集](figures/latex/) · [V4 數據](evidence/v4/) · [V5 推導與實驗](docs/v5.md)
 
 圖上方為 V4 Direct，下方為 V5 待測假說。圖中的色塊只示意配置，以下數據全部來自 V4 實測。
 
@@ -66,7 +68,7 @@ Raw 也在兩組檢索拿到滿分。這比較支持問題導向選段的價值�
 
 ## 重現
 
-依 [環境與模型](docs/v4.md) 備妥 V3 資料和編碼器後執行 `./v5.sh full`。與 [GESC](https://github.com/hanklin9188/GESC) 相鄰安裝時，從 GESC 執行 `./both-v5.sh full` 會連跑兩套並產生同一份報告。歷史 V4 指令為 `./v4.sh full`。
+依 [環境與模型](docs/v4.md) 備妥 V3 資料和編碼器後執行 `./v5.sh full`。與 [KVQuota](https://github.com/hanklin9188/KVQuota) 相鄰安裝時，從 KVQuota 執行 `./both-v5.sh full` 會連跑兩套並產生同一份報告。歷史 V4 指令為 `./v4.sh full`。
 
 V4 暖身 2 次、正式 5 次取中位數。峰值為 PyTorch 最大配置量。各對照共用同一模型與本地測試框架，未涵蓋外部論文的官方實作。
 

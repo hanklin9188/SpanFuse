@@ -1,4 +1,4 @@
-"""Synchronized first-use, prefix reuse and shared GESC backend measurements."""
+"""Synchronized first-use, prefix reuse and shared KVQuota backend measurements."""
 
 import copy
 import gc
@@ -214,7 +214,9 @@ def transfer(c, d, seed, examples, dev, test, emit, source):
 def factorial(r, enc, emit):
     root = Path(__file__).resolve().parents[2]
     kv = root / "URTC"
-    g = root / "GESC"
+    g = root / "KVQuota"
+    if not g.exists():
+        g = root / "GESC"
     if not (g / "joint/backend.py").exists() or not kv.exists():
         emit("factorial", dict(status="missing sibling backend"))
         return

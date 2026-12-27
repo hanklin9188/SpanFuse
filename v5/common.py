@@ -10,7 +10,7 @@ import torch
 from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = "GESC" if (ROOT / "v3/config.json").exists() else "PairPrompt"
+PROJECT = "KVQuota" if (ROOT / "v3/config.json").exists() else "SpanFuse"
 QUICK = os.getenv("V5_MODE") == "quick"
 OUT = ROOT / "results/v5" / ("quick" if QUICK else "full")
 JOBS = OUT / "jobs"

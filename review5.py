@@ -71,7 +71,7 @@ def report(out):
     cfg = read(out / "manifest.json")
     g = "T" in cfg["config"]
     title = (
-        ("GESC" if g else "PairPrompt")
+        ("KVQuota" if g else "SpanFuse")
         + " V5 • Guarded"
         + (" • smoke only" if cfg["quick"] else "")
     )
