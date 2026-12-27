@@ -1,75 +1,75 @@
 # SpanFuse
 
-<sub>原名 PairPrompt</sub>
+<sub>Formerly PairPrompt</sub>
 
-**在有限的上下文裡，哪些內容必須逐字保留？** SpanFuse 讓凍結的語言模型同時讀到少量學習式摘要和一段與問題相關的原文。摘要提供全篇線索，原文保留名稱、數字與可被改寫的事實。
+**Which parts of a document should a model read verbatim when context is limited?** SpanFuse gives a frozen language model a small set of learned summaries and a passage selected for the question. The summaries provide context across the document. The passage preserves names, numbers and facts that may change under edits.
 
 Llama 3.2-3B · RTX 4080 SUPER 16 GB · Frozen reader · 8,192 → 1,024 document slots
 
-![同一份文件的摘要與問題導向原文共享預算，下方展示分散證據與摘要回收的待測方案](figures/main.svg)
+![Summaries and question-relevant text share a document budget. The lower panel illustrates how V5 handles scattered evidence and redundant summaries.](figures/main.svg)
 
-[編輯 draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FSpanFuse%2Fmain%2Ffigures%2Fmain.drawio) · [向量 PDF](figures/main.pdf) · [LaTeX 圖集](figures/latex/) · [V4 數據](evidence/v4/) · [V5 推導與實驗](docs/v5.md)
+[Edit in draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fhanklin9188%2FSpanFuse%2Fmain%2Ffigures%2Fmain.drawio) · [Vector PDF](figures/main.pdf) · [LaTeX figures](figures/latex/) · [V4 results](evidence/v4/) · [V5 theory and experiments](docs/v5.md)
 
-圖上方為 V4 Direct，下方為 V5 待測假說。圖中的色塊只示意配置，以下數據全部來自 V4 實測。
+The upper panel shows V4 Direct. The lower panel illustrates the V5 hypothesis. The blocks show how the budget is divided and are schematic. All measurements below come from V4.
 
-## 一份預算，兩種記憶
+## One budget for summaries and source text
 
-Direct 把 8,192 tokens 切成 64 段，每段只計算第一個已訓練的摘要 query。剩下的 960 個位置給原文。滑動視窗獎勵不同的問題 token，文件中越少見的線索權重越高。重複出現同一線索只計一次。
+Direct splits 8,192 tokens into 64 segments. It computes only the first trained summary query for each segment, leaving 960 positions for source text. A sliding window scores distinct question tokens, giving more weight to those that occur less often in the document. Each matching token type counts once.
 
 $$
 64\ \text{summaries}+960\ \text{original tokens}=1{,}024\ \text{slots}
 $$
 
-這是 **8× 文件位置壓縮**。系統指令與問題另計，短文件會按段取整。編碼器仍須讀完整份文件，速度測試包含編碼與選段。
+This gives **8× compression of document positions**. System instructions and the question use additional slots. Short documents use per-segment rounding. The encoder still reads the entire document, and timing includes both encoding and passage selection.
 
-## 四份獨立文件可以快多少？
+## How fast is a batch of four independent documents?
 
-![Batch 4 獨立文件的端到端吞吐和首 token 時間](figures/v4-speed.png)
+![End-to-end throughput and time to first token for four independently encoded documents](figures/v4-speed.png)
 
-四份文件分別編碼，每份輸出 128 tokens。Direct 相對完整輸入達到 **2.48× 吞吐**，首 token 等待降低 **86.6%**，峰值配置記憶體降低 **43.6%**。各半分配的 V4 在這個工作負載略快。
+Each request has its own document encoding and generates 128 tokens. Against full input, Direct delivers **2.48× throughput**, cuts time to first token by **86.6%**, and reduces peak allocated memory by **43.6%**. The V4 control with an even budget split is slightly faster on this workload.
 
-| 方法 | tok/s | TTFT 毫秒 | TPOT 毫秒 | 峰值配置 GiB |
+| Method | tok/s | TTFT (ms) | Time per output token (ms) | Peak allocated (GiB) |
 |---|---:|---:|---:|---:|
-| 完整文件 | 74.48 | 2,943 | 30.93 | 12.02 |
+| Full document | 74.48 | 2,943 | 30.93 | 12.02 |
 | V3 | 174.44 | 395 | 19.92 | 6.78 |
-| Raw 全原文 | 176.35 | 382 | 19.85 | 6.82 |
-| V4 各半 | **188.32** | 398 | **18.22** | 6.78 |
+| Raw (source text only) | 176.35 | 382 | 19.85 | 6.82 |
+| V4 (even split) | **188.32** | 398 | **18.22** | 6.78 |
 | Direct | 185.09 | 395 | 18.67 | 6.78 |
 
-## 摘要是否值得占用原文位置？
+## Are learned summaries worth the slots they take from source text?
 
-![兩組問答的完整文件、原文、池化、CE 與配對訓練對照](figures/v4-quality.png)
+![Question answering with full documents, source text alone, mean pooling, cross-entropy training and paired training](figures/v4-quality.png)
 
-相較 V3，Direct 的 SQuAD 提高 **23.09** 分、HotpotQA 提高 **22.06** 分。同一預算下，最關鍵的對照是把所有位置用於原文的 Raw，以及在相同選段上替換摘要的 Mean pooling 和 CE。
+Direct improves F1 over V3 by **23.09 points on SQuAD** and **22.06 points on HotpotQA**. Raw spends the same budget entirely on source text. Mean pooling and cross-entropy training (CE) change how the summaries are produced while keeping passage selection fixed.
 
-![Direct 減去各對照的配對 F1 差與百分位區間](figures/v4-deltas.png)
+![Direct minus each control in F1 points, with paired percentile intervals](figures/v4-deltas.png)
 
-- **SQuAD，128 題。** Direct 相對 Raw 提高 6.74 分，配對 95% 區間為 [1.11, 12.64]。相對完整文件仍低 12.48 分。
-- **HotpotQA，64 題。** Direct 得 49.84 分，完整文件為 44.40 分。差值區間為 [−7.07, 17.41]，尚無法判定穩定勝出。
-- **訓練貢獻。** 兩個任務都優於平均池化。相對相同路由的 CE，差值區間包含或觸及零，仍需驗證配對訓練本身的貢獻。
+- **SQuAD, 128 questions.** Direct gains 6.74 points over Raw, with a paired 95% interval of [1.11, 12.64]. It still trails the full document by 12.48 points.
+- **HotpotQA, 64 questions.** Direct scores 49.84 versus 44.40 for the full document. The difference interval of [−7.07, 17.41] leaves the ranking uncertain.
+- **Training objective.** Direct beats mean pooling on both tasks. The intervals for the differences against CE include or touch zero, so the independent contribution of paired training remains uncertain.
 
-| 48 組／任務 | Full | V3 | Blind | Raw | Direct |
+| 48 cases per task | Full | V3 | Blind | Raw | Direct |
 |---|---:|---:|---:|---:|---:|
-| Archive 數字檢索 | 100% | 60.42% | 0% | 100% | **100%** |
-| RULER 數字檢索 | 100% | 100% | 12.5% | 100% | **100%** |
-| Edits 前後都完全答對 | 22.92% | 12.50% | 0% | 12.50% | **12.50%** |
+| Archive digit retrieval | 100% | 60.42% | 0% | 100% | **100%** |
+| RULER digit retrieval | 100% | 100% | 12.5% | 100% | **100%** |
+| Edits (both answers exactly correct) | 22.92% | 12.50% | 0% | 12.50% | **12.50%** |
 
-Raw 也在兩組檢索拿到滿分。這比較支持問題導向選段的價值。改寫前後都答對的只有 6/48 組，保住數字仍不足以保住對事實改動的反應。
+Raw also gets both retrieval tasks entirely right. This points to the value of question-aware passage selection. Direct answers both the original and the edited question correctly in just 6/48 pairs. Recovering numbers alone does not establish that the reader can follow changes to facts.
 
-## 哪些情況仍會變慢？
+## When does Direct slow down?
 
-![重複文本 Batch 1 與共用文件 Batch 4](figures/v4-repeat.png)
+![Repeated text at batch size 1 and a shared document at batch size 4](figures/v4-repeat.png)
 
-重複文本 Batch 1 的 Direct 只有 49.46 tok/s，低於 V3 的 62.24。共用文件 Batch 4 則達 201.51 tok/s。共用編碼與獨立請求分開報告，不能用前者推估後者。
+On repeated text at batch size 1, Direct reaches 49.46 tok/s versus 62.24 for V3. At batch size 4 with a shared document, Direct reaches 201.51 tok/s. Shared encoding and independent requests are separate workloads. Their throughput figures are not interchangeable.
 
-## V5 實驗｜當線索散落在兩處
+## V5 experiment · What if the evidence is in two places?
 
-先保留 Direct 已找到的問題詞，只有能嚴格擴大覆蓋時才允許兩段原文。若某段原文已完整保留，就用該段的摘要位置換取相鄰內容。兩個操作分開消融，檢驗能否改善 Edits 並維持速度。[推導、失效條件與驗收](docs/v5.md)
+V5 preserves every question token type matched by Direct. It allows two passages only when they expand that set. When the selected text covers a whole segment, V5 trades its summary slot for an adjacent token. Separate ablations test whether each change improves Edits while preserving speed. [Derivation, failure modes and evaluation](docs/v5.md)
 
-## 重現
+## Reproduce the experiments
 
-依 [環境與模型](docs/v4.md) 備妥 V3 資料和編碼器後執行 `./v5.sh full`。與 [KVQuota](https://github.com/hanklin9188/KVQuota) 相鄰安裝時，從 KVQuota 執行 `./both-v5.sh full` 會連跑兩套並產生同一份報告。歷史 V4 指令為 `./v4.sh full`。
+Prepare the V3 data and encoder using the [setup instructions](docs/v4.md), then run `./v5.sh full`. With [KVQuota](https://github.com/hanklin9188/KVQuota) in a sibling directory, run `./both-v5.sh full` from KVQuota to evaluate both projects and generate a combined report. Use `./v4.sh full` for the historical V4 experiments.
 
-V4 暖身 2 次、正式 5 次取中位數。峰值為 PyTorch 最大配置量。各對照共用同一模型與本地測試框架，未涵蓋外部論文的官方實作。
+V4 reports medians of 5 timed runs after 2 warmups. Peak memory is the maximum PyTorch allocation. All controls use the same model and local evaluation framework. These comparisons do not cover official implementations from other papers.
 
-[實驗協定](docs/v4.md) · [速度](evidence/v4/speed.csv) · [品質](evidence/v4/quality.csv) · [配對差](evidence/v4/paired.csv) · [完整驗收](evidence/v4/checks.csv) · [先前的切空間消融](V3.md) · [歷程](HISTORY.md)
+[Protocol](docs/v4.md) · [Speed](evidence/v4/speed.csv) · [Quality](evidence/v4/quality.csv) · [Paired differences](evidence/v4/paired.csv) · [All acceptance checks](evidence/v4/checks.csv) · [Earlier tangent-space ablation](V3.md) · [History](HISTORY.md)
