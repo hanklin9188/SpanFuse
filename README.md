@@ -1,4 +1,4 @@
-# SpanFuse
+# SpanFuse — Text Span Fusion for Context Compression
 
 <sub>Formerly PairPrompt</sub>
 
